@@ -7,6 +7,42 @@ Get started
 -----
 Read the instructions [here](https://jenil.github.io/bulmaswatch/help/).
 
+Using themes
+-----
+Every theme ships as a compiled stylesheet and as Sass sources (npm / unpkg):
+
+```html
+<!-- Prebuilt CSS — no toolchain needed -->
+<link rel="stylesheet" href="https://unpkg.com/bulmaswatch@latest/darkly/bulmaswatch.min.css">
+```
+
+```scss
+// Sass entry — recommended; it is what enables the customization below
+@use "bulmaswatch/darkly/bulmaswatch";
+```
+
+Customizing themes
+-----
+Theme values live in each theme's `_variables.scss`. Override them with Sass module
+configuration — configure the theme's variables module *before* importing the theme:
+
+```scss
+@use "bulmaswatch/darkly/variables" with (
+  $bulmaswatch-import-font: false, // skip the theme's Google-Fonts @import
+  $primary: #375a7f                // any theme variable works
+);
+@use "bulmaswatch/darkly/bulmaswatch";
+```
+
+- The config **must come first** — importing the theme before configuring it fails with
+  "This module was already loaded, so it can't be configured using `with`".
+- Configured values are forwarded into Bulma v1's own configuration by the generated
+  entry, so every variable in `_variables.scss` (colors, fonts, radii, sizes, …)
+  customizes the theme this way.
+- 18 themes define `$bulmaswatch-import-font`; the prebuilt `bulmaswatch.min.css` has
+  the font `@import` baked in, so use the Sass entry when you need to toggle it.
+- The legacy `@import` of a theme's entry `.scss` still compiles, but module
+  configuration is the only way to customize.
 
 Development
 -----
