@@ -94,7 +94,10 @@ a {
   }
 }
 
-.notification {
+/* Bulma v1 registers .notification.is-X colors per variant via re-registered
+   vars — a base rule without exclusion would clobber every variant (v0.8's
+   variant rules outranked the theme's base rule). */
+.notification:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) {
   background-color: vars.$grey-dark;
 }
 
@@ -166,6 +169,11 @@ a {
 
 .message-header {
   font-weight: bulma.$weight-bold;
+}
+
+/* base message only — v1 colors .message.is-X headers from the palette via
+   re-registered vars (see the .notification exclusion above) */
+.message:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) .message-header {
   background-color: vars.$grey-dark;
   color: bulma.$white;
 }

@@ -154,62 +154,62 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
 }
 
 // progress-moz-fill-base (Bulma 0.8 behavior)
-.progress::-moz-progress-bar {
+.progress:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-primary);
 }
 
 // progress-moz-fill-white (Bulma 0.8 behavior)
-.progress.is-white::-moz-progress-bar {
+.progress.is-white:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-white);
 }
 
 // progress-moz-fill-black (Bulma 0.8 behavior)
-.progress.is-black::-moz-progress-bar {
+.progress.is-black:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-black);
 }
 
 // progress-moz-fill-light (Bulma 0.8 behavior)
-.progress.is-light::-moz-progress-bar {
+.progress.is-light:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-light);
 }
 
 // progress-moz-fill-dark (Bulma 0.8 behavior)
-.progress.is-dark::-moz-progress-bar {
+.progress.is-dark:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-dark);
 }
 
 // progress-moz-fill-text (Bulma 0.8 behavior)
-.progress.is-text::-moz-progress-bar {
+.progress.is-text:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-text);
 }
 
 // progress-moz-fill-link (Bulma 0.8 behavior)
-.progress.is-link::-moz-progress-bar {
+.progress.is-link:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-link);
 }
 
 // progress-moz-fill-primary (Bulma 0.8 behavior)
-.progress.is-primary::-moz-progress-bar {
+.progress.is-primary:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-primary);
 }
 
 // progress-moz-fill-info (Bulma 0.8 behavior)
-.progress.is-info::-moz-progress-bar {
+.progress.is-info:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-info);
 }
 
 // progress-moz-fill-success (Bulma 0.8 behavior)
-.progress.is-success::-moz-progress-bar {
+.progress.is-success:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-success);
 }
 
 // progress-moz-fill-warning (Bulma 0.8 behavior)
-.progress.is-warning::-moz-progress-bar {
+.progress.is-warning:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-warning);
 }
 
 // progress-moz-fill-danger (Bulma 0.8 behavior)
-.progress.is-danger::-moz-progress-bar {
+.progress.is-danger:not(:indeterminate)::-moz-progress-bar {
   background-color: var(--bulma-danger);
 }
 
@@ -279,7 +279,7 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
 }
 
 // notification-color-inherit (Bulma 0.8 behavior)
-.notification {
+.notification:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) {
   color: inherit;
 }
 
@@ -294,12 +294,12 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
 }
 
 // message-header-bg (Bulma 0.8 behavior)
-.message-header {
+.message:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) .message-header {
   background-color: var(--bulma-text);
 }
 
 // message-header-color (Bulma 0.8 behavior)
-.message-header {
+.message:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) .message-header {
   color: var(--bulma-text-invert);
 }
 
@@ -369,7 +369,7 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
 }
 
 // notification-bg (Bulma 0.8 behavior)
-.notification, .notification.is-white, .notification.is-black, .notification.is-light, .notification.is-dark, .notification.is-text, .notification.is-primary, .notification.is-link, .notification.is-info, .notification.is-success, .notification.is-warning, .notification.is-danger {
+.notification:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) {
   background-color: var(--bulma-background);
 }
 

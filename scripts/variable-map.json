@@ -765,8 +765,8 @@
     {
       "id": "progress-moz-fill-base",
       "always": true,
-      "note": "Firefox bug/quirk: ::-moz-progress-bar does not see custom properties redeclared on the .progress element (only :root-level ones), so v1's var(--bulma-progress-value-background-color) resolves to the registered default there. Set the fill directly on the pseudo-element instead (inert in Chromium).",
-      "selector": ".progress::-moz-progress-bar",
+      "note": "Firefox bug/quirk: ::-moz-progress-bar does not see custom properties redeclared on the .progress element (only :root-level ones), so v1's var(--bulma-progress-value-background-color) resolves to the registered default there. Set the fill directly on the pseudo-element instead (inert in Chromium). Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "var": "$progress-value-background-color",
@@ -778,8 +778,8 @@
     {
       "id": "progress-moz-fill-white",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-white::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-white:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-white);"
@@ -789,8 +789,8 @@
     {
       "id": "progress-moz-fill-black",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-black::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-black:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-black);"
@@ -800,8 +800,8 @@
     {
       "id": "progress-moz-fill-light",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-light::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-light:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-light);"
@@ -811,8 +811,8 @@
     {
       "id": "progress-moz-fill-dark",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-dark::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-dark:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-dark);"
@@ -822,8 +822,8 @@
     {
       "id": "progress-moz-fill-text",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-text::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-text:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-text);"
@@ -833,8 +833,8 @@
     {
       "id": "progress-moz-fill-link",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-link::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-link:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-link);"
@@ -844,8 +844,8 @@
     {
       "id": "progress-moz-fill-primary",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-primary::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-primary:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-primary);"
@@ -855,8 +855,8 @@
     {
       "id": "progress-moz-fill-info",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-info::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-info:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-info);"
@@ -866,8 +866,8 @@
     {
       "id": "progress-moz-fill-success",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-success::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-success:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-success);"
@@ -877,8 +877,8 @@
     {
       "id": "progress-moz-fill-warning",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-warning::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-warning:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-warning);"
@@ -888,8 +888,8 @@
     {
       "id": "progress-moz-fill-danger",
       "always": true,
-      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
-      "selector": ".progress.is-danger::-moz-progress-bar",
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly. Scoped :not(:indeterminate) \u2014 v1 animates indeterminate bars via the element background; an opaque moz fill would cover it and paint full-width.",
+      "selector": ".progress.is-danger:not(:indeterminate)::-moz-progress-bar",
       "declarations": [
         {
           "literal": "background-color: var(--bulma-danger);"
@@ -1044,8 +1044,8 @@
     {
       "id": "notification-color-inherit",
       "always": true,
-      "note": "v0.8: .notification inherits the body text color; v1 sets a composed color that clashes in dark themes.",
-      "selector": ".notification",
+      "note": "v0.8: .notification inherits the body text color; v1 sets a composed color that clashes in dark themes. :not(variants): v0.8 variant text = $color-invert, which v1 registers per variant.",
+      "selector": ".notification:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger)",
       "declarations": [
         {
           "literal": "color: inherit;"
@@ -1093,8 +1093,8 @@
     {
       "id": "message-header-bg",
       "always": true,
-      "note": "v0.8: .message-header { background-color: $text } (v1 uses scheme composition). Skipped only when the theme styles .message-header background itself.",
-      "selector": ".message-header",
+      "note": "v0.8: .message-header { background-color: $text } (v1 uses scheme composition). Skipped only when the theme styles .message-header background itself. :not(variants): v1 colors .message.is-X .message-header from the palette (message-header-background-l = X-l).",
+      "selector": ".message:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) .message-header",
       "declarations": [
         {
           "var": "$text",
@@ -1113,8 +1113,8 @@
     {
       "id": "message-header-color",
       "always": true,
-      "note": "v0.8: .message-header { color: $text-invert } (v1 composes differently). Skipped only when the theme styles .message-header color itself.",
-      "selector": ".message-header",
+      "note": "v0.8: .message-header { color: $text-invert } (v1 composes differently). Skipped only when the theme styles .message-header color itself. :not(variants): variant header text = X-invert via v1 registration.",
+      "selector": ".message:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) .message-header",
       "declarations": [
         {
           "literal": "color: var(--bulma-text-invert);"
@@ -1277,15 +1277,22 @@
     {
       "id": "notification-bg",
       "always": true,
-      "note": "v0.8: .notification background = $notification-background-color ($background) with no color variants; v1 tints variants per color. Pin base + all variants back to the theme's --bulma-background (bridged from $background).",
-      "selector": ".notification, .notification.is-white, .notification.is-black, .notification.is-light, .notification.is-dark, .notification.is-text, .notification.is-primary, .notification.is-link, .notification.is-info, .notification.is-success, .notification.is-warning, .notification.is-danger",
+      "note": "v0.8: .notification background = $notification-background-color ($background). v1 composes it from scheme constants, ignoring the theme's $background \u2014 re-register from the theme's value. BASE ONLY: v0.8 (and v1) color the is-X variants from the palette; an earlier version of this rule pinned variants to gray too, wiping every theme's colored notifications. :not(variants): v1 colors .notification.is-X from the palette via re-registered vars \u2014 a later same-specificity rule on bare .notification would clobber every variant. unlessOverrideProp: themes that style the base .notification background themselves (darkly) keep their own value \u2014 v0.8 let the theme rule win over the core default.",
+      "selector": ".notification:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger)",
       "declarations": [
         {
           "var": "$background",
           "prop": "background-color",
           "fallback": "var(--bulma-background)"
         }
-      ]
+      ],
+      "unlessOverrideProp": {
+        "selector": ".notification",
+        "props": [
+          "background",
+          "background-color"
+        ]
+      }
     },
     {
       "id": "input-variant-color",

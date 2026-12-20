@@ -421,7 +421,10 @@ function parseSelectorBlocks(src) {
 function overridesStylesProp(src, selectorFragment, props) {
   const needle = selectorFragment.startsWith('.') ? selectorFragment : `.${selectorFragment}`;
   return parseSelectorBlocks(src).some((b) => {
-    if (!b.full.includes(needle) || b.full.includes('is-')) return false;
+    // strip :not(...) lists before the variant check — a compat rule may carry
+    // .is- exclusions in its own selector without being variant-scoped
+    const full = b.full.replace(/:not\([^)]*\)/g, '');
+    if (!full.includes(needle) || full.includes('is-')) return false;
     return props.some((p) => new RegExp(`(^|[^\\w-])${p}\\s*:`, 'm').test(b.decls));
   });
 }

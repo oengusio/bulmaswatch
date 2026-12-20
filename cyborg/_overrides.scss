@@ -58,7 +58,9 @@
   }
 }
 
-.message-header {
+/* base message only — v1 colors .message.is-X headers from the palette via
+   re-registered vars; an unscoped base rule clobbers every variant */
+.message:not(.is-white, .is-black, .is-light, .is-dark, .is-text, .is-link, .is-primary, .is-info, .is-success, .is-warning, .is-danger) .message-header {
   background-color: bulma.$black-ter;
   color: vars.$white;
 }
