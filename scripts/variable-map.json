@@ -468,22 +468,22 @@
     {
       "id": "navbar-variant-item-color-white",
       "always": true,
-      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to v0.8: navbar is-white item color = $colors white-pair invert = literal $black (not findColorInvert).",
       "selector": ".navbar.is-white .navbar-item, .navbar.is-white .navbar-link",
       "declarations": [
         {
-          "literal": "color: var(--bulma-white-invert);"
+          "literal": "color: var(--bulma-black);"
         }
       ]
     },
     {
       "id": "navbar-variant-item-color-black",
       "always": true,
-      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to v0.8: navbar is-black item color = $colors black-pair invert = literal $white.",
       "selector": ".navbar.is-black .navbar-item, .navbar.is-black .navbar-link",
       "declarations": [
         {
-          "literal": "color: var(--bulma-black-invert);"
+          "literal": "color: var(--bulma-white);"
         }
       ]
     },
@@ -1389,7 +1389,6 @@
     {
       "var": "$white",
       "cssvars": {
-        "--bulma-white-invert": "inv",
         "--bulma-white-invert-l": "invL"
       },
       "fallbackToBulma": true,
@@ -1398,7 +1397,6 @@
     {
       "var": "$black",
       "cssvars": {
-        "--bulma-black-invert": "inv",
         "--bulma-black-invert-l": "invL"
       },
       "fallbackToBulma": true,

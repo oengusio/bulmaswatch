@@ -63,12 +63,12 @@ strong {
 
 // navbar-variant-item-color-white (Bulma 0.8 behavior)
 .navbar.is-white .navbar-item, .navbar.is-white .navbar-link {
-  color: var(--bulma-white-invert);
+  color: var(--bulma-black);
 }
 
 // navbar-variant-item-color-black (Bulma 0.8 behavior)
 .navbar.is-black .navbar-item, .navbar.is-black .navbar-link {
-  color: var(--bulma-black-invert);
+  color: var(--bulma-white);
 }
 
 // navbar-variant-item-color-light (Bulma 0.8 behavior)
