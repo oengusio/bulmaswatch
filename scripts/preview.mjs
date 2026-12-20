@@ -184,6 +184,7 @@ const SECTIONS = [
   'components/level.html', 'components/media.html', 'components/menu.html', 'components/message.html',
   'components/modal.html', 'components/navbar.html', 'components/pagination.html', 'components/panel.html',
   'components/tabs.html',
+  'components/grid.html', 'components/skeleton.html',
 ];
 
 const pageVars = { 'page.modifiers': MODIFIERS, 'page.id': 'preview', 'page.route': 'preview' };

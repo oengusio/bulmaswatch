@@ -1,6 +1,6 @@
 {
   "name": "bulmaswatch",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Themes for Bulma",
   "author": "Jenil Gogari <i@jgog.in>",
   "exports": "./materia/bulmaswatch.min.css",
