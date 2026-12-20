@@ -10,12 +10,12 @@
   --bulma-link-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $link: $blue */
   --bulma-link-invert-l: 0%; /* bridge: theme $link: $blue */
   --bulma-link-text: #00ffff; /* bridge: theme $link: $blue */
-  --bulma-text-invert: #fff; /* bridge: theme $grey-dark: inv($grey-dark) */
-  --bulma-text-invert-l: 100%; /* bridge: theme $grey-dark: inv($grey-dark) */
-  --bulma-white-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $white: inv($white) */
-  --bulma-white-invert-l: 0%; /* bridge: theme $white: inv($white) */
-  --bulma-black-invert: #fff; /* bridge: theme $black: inv($black) */
-  --bulma-black-invert-l: 100%; /* bridge: theme $black: inv($black) */
+  --bulma-text-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $grey-dark: inv($grey-dark) */
+  --bulma-text-invert-l: 0%; /* bridge: theme $grey-dark: inv($grey-dark) */
+  --bulma-white-invert: #fff; /* bridge: theme $white: inv($white) */
+  --bulma-white-invert-l: 100%; /* bridge: theme $white: inv($white) */
+  --bulma-black-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $black: inv($black) */
+  --bulma-black-invert-l: 0%; /* bridge: theme $black: inv($black) */
   --bulma-light-invert: #fff; /* bridge: theme $light: $white-ter */
   --bulma-light-invert-l: 100%; /* bridge: theme $light: $white-ter */
   --bulma-dark-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $dark: $grey-darker */
@@ -30,14 +30,14 @@
   --bulma-warning-invert-l: 100%; /* bridge: theme $warning: $orange */
   --bulma-danger-invert: #fff; /* bridge: theme $danger: $red */
   --bulma-danger-invert-l: 100%; /* bridge: theme $danger: $red */
-  --bulma-scheme-main: white; /* bridge: theme $white: inv($white) */
-  --bulma-scheme-main-l: 100%; /* bridge: theme $white: inv($white) */
+  --bulma-scheme-main: rgb(3%, 3%, 3%); /* bridge: theme $white: inv($white) */
+  --bulma-scheme-main-l: 3%; /* bridge: theme $white: inv($white) */
   --bulma-scheme-h: 0deg; /* bridge: theme $white: inv($white) */
   --bulma-scheme-s: 0%; /* bridge: theme $white: inv($white) */
-  --bulma-scheme-main-bis-l: 97.65%; /* bridge: theme $white-bis: inv($white-bis) */
-  --bulma-scheme-main-ter-l: 95.69%; /* bridge: theme $white-ter: inv($white-ter) */
-  --bulma-scheme-invert: rgb(3%, 3%, 3%); /* bridge: theme $black: inv($black) */
-  --bulma-scheme-invert-l: 3%; /* bridge: theme $black: inv($black) */
-  --bulma-scheme-invert-bis-l: 6.67%; /* bridge: theme $black-bis: inv($black-bis) */
-  --bulma-scheme-invert-ter-l: 14.12%; /* bridge: theme $black-ter: inv($black-ter) */
+  --bulma-scheme-main-bis-l: 5.35%; /* bridge: theme $white-bis: inv($white-bis) */
+  --bulma-scheme-main-ter-l: 7.31%; /* bridge: theme $white-ter: inv($white-ter) */
+  --bulma-scheme-invert: white; /* bridge: theme $black: inv($black) */
+  --bulma-scheme-invert-l: 100%; /* bridge: theme $black: inv($black) */
+  --bulma-scheme-invert-bis-l: 96.33%; /* bridge: theme $black-bis: inv($black-bis) */
+  --bulma-scheme-invert-ter-l: 88.88%; /* bridge: theme $black-ter: inv($black-ter) */
 }

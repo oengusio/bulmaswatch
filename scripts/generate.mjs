@@ -50,7 +50,7 @@ const OVERRIDES_HEADER = `@use "variables" as vars;
 const SASS_SNIPPET_OPTIONS = {
   loadPaths: [NODE_MODULES],
   quietDeps: true,
-  silenceDeprecations: ['import', 'global-builtin', 'color-functions'],
+  silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'slash-div', 'if-function'],
 };
 
 // ---------------------------------------------------------------- utilities
@@ -276,18 +276,22 @@ function normalizeInvertLoops(src) {
 // the other side of the threshold) and returns rgba(#fff, 0.9) for the light
 // side. All *-invert bridges below reproduce the v0.8 function so themes keep
 // their 0.8 appearance (e.g. nuclear's $text #bebebe must get dark text).
-const V08_INVERT_FN = `@function v08FindColorInvert($c) {
+const V08_INVERT_FN = `@use "sass:math";
+@function v08FindColorInvert($c) {
   @if type-of($c) != color {
     @return #fff;
   }
-  $r: red($c) / 255;
-  $g: green($c) / 255;
-  $b: blue($c) / 255;
-  @if $r < 0.03928 { $r: $r / 12.92; } @else { $t: ($r + 0.055) / 1.055; $r: $t * $t; }
-  @if $g < 0.03928 { $g: $g / 12.92; } @else { $t: ($g + 0.055) / 1.055; $g: $t * $t; }
-  @if $b < 0.03928 { $b: $b / 12.92; } @else { $t: ($b + 0.055) / 1.055; $b: $t * $t; }
+  $r: math.div(red($c), 255);
+  $g: math.div(green($c), 255);
+  $b: math.div(blue($c), 255);
+  @if $r < 0.03928 { $r: math.div($r, 12.92); } @else { $t: math.div($r + 0.055, 1.055); $r: $t * $t; }
+  @if $g < 0.03928 { $g: math.div($g, 12.92); } @else { $t: math.div($g + 0.055, 1.055); $g: $t * $t; }
+  @if $b < 0.03928 { $b: math.div($b, 12.92); } @else { $t: math.div($b + 0.055, 1.055); $b: $t * $t; }
   $lum: $r * 0.2126 + $g * 0.7152 + $b * 0.0722;
-  @return if($lum > 0.55, rgba(#000, 0.7), #fff);
+  @if $lum > 0.55 {
+    @return rgba(#000, 0.7);
+  }
+  @return #fff;
 }
 `;
 const V08_INVERT = 'v08FindColorInvert';
@@ -365,7 +369,23 @@ function parseSelectorBlocks(src) {
   const blocks = [];
   const stack = [];
   let pending = '';
-  for (const ch of clean) {
+  // index loop (not for..of) so `#{...}` selector interpolations can be
+  // consumed as part of the pending selector instead of acting like braces
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (ch === '#' && clean[i + 1] === '{') {
+      // interpolation: copy verbatim, skipping its inner braces
+      pending += '#{';
+      i++;
+      let depth = 1;
+      while (i < clean.length && depth > 0) {
+        i++;
+        if (clean[i] === '{') depth++;
+        else if (clean[i] === '}') depth--;
+        pending += clean[i];
+      }
+      continue;
+    }
     if (ch === '{') {
       const parent = stack.length ? stack[stack.length - 1].full : '';
       const raw = pending.trim().replace(/\s+/g, ' ');

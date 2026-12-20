@@ -278,6 +278,16 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
   color: vars.$text-strong;
 }
 
+// message-header-bg (Bulma 0.8 behavior)
+.message-header {
+  background-color: var(--bulma-text);
+}
+
+// message-header-color (Bulma 0.8 behavior)
+.message-header {
+  color: var(--bulma-text-invert);
+}
+
 // input-base-border-color (Bulma 0.8 behavior)
 .input, .textarea, .select select {
   border-color: vars.$border;
