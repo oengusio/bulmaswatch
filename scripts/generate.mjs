@@ -590,6 +590,7 @@ for (const theme of themes) {
     // Component vars are registered ON the component selector (e.g. .button), so
     // :root-level emits would be overridden — group emits by their target selector.
     const blocks = new Map(); // selector -> [declaration lines]
+    const ruleBlocks = [];    // raw property rules ({selector, declarations})
     const addLine = (selector, line) => {
       if (!blocks.has(selector)) blocks.set(selector, []);
       blocks.get(selector).push(line);
@@ -597,6 +598,21 @@ for (const theme of themes) {
     for (const item of emitItems) {
       const decl = parseDeclarations(newVarsSrc).find((d) => d.name === item.name) || parseDeclarations(overridesSrc).find((d) => d.name === item.name);
       if (!decl) { report.unresolvedRefs.push(`${item.name}: removed var emitted but no definition found`); continue; }
+      if (item.emit.raw) {
+        // raw property rules (e.g. v0.8's independent input color/background) —
+        // no value resolution needed; the theme variable flows through as vars.$x
+        const cfg = item.emit.raw;
+        ruleBlocks.push({
+          selector: cfg.selector,
+          declarations: cfg.declarations.map((d) =>
+            d.literal ? d.literal
+              : classification.has(d.var) ? `${d.prop}: vars.${d.var};`
+              : d.fallback !== undefined ? `${d.prop}: ${d.fallback};`
+              : null).filter(Boolean),
+        });
+        report.removedEmit.push(`${item.name} -> raw rule ${cfg.selector} { ${cfg.declarations.map((d) => d.prop).join(', ')} }`);
+        continue;
+      }
       const resolved = resolveValue(decl.value, newVarsSrc, renameLookup);
       if (!resolved) { report.unresolvedRefs.push(`${item.name}: could not resolve value "${decl.value}" — handle manually`); continue; }
       if (item.emit.cssvar) {
@@ -624,6 +640,14 @@ for (const theme of themes) {
     for (const [selector, blockLines] of ordered) {
       lines.push(`${selector} {`, ...blockLines, '}');
     }
+    for (const rb of ruleBlocks) {
+      if (!rb.declarations.length) continue;
+      lines.push('', `${rb.selector} {`);
+      for (const d of rb.declarations) lines.push(`  ${d}`);
+      lines.push('}');
+    }
+    // raw rules reference theme variables — the rest of this file is literal values
+    if (ruleBlocks.some((rb) => rb.declarations.length)) lines.splice(2, 0, '@use "variables" as vars;');
     for (const item of manualItems) {
       lines.push('');
       lines.push(`// TODO (manual): ${item.name} — ${item.note}`);

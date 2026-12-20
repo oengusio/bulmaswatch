@@ -244,3 +244,63 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
 .progress {
   background-color: var(--bulma-progress-bar-background-color);
 }
+
+// file-label-color (Bulma 0.8 behavior)
+.file-name, .file-cta {
+  color: vars.$text;
+}
+
+// input-variant-border-color-white (Bulma 0.8 behavior)
+.input.is-white:not(:focus), .textarea.is-white:not(:focus) {
+  border-color: var(--bulma-white);
+}
+
+// input-variant-border-color-black (Bulma 0.8 behavior)
+.input.is-black:not(:focus), .textarea.is-black:not(:focus) {
+  border-color: var(--bulma-black);
+}
+
+// input-variant-border-color-light (Bulma 0.8 behavior)
+.input.is-light:not(:focus), .textarea.is-light:not(:focus) {
+  border-color: var(--bulma-light);
+}
+
+// input-variant-border-color-dark (Bulma 0.8 behavior)
+.input.is-dark:not(:focus), .textarea.is-dark:not(:focus) {
+  border-color: var(--bulma-dark);
+}
+
+// input-variant-border-color-text (Bulma 0.8 behavior)
+.input.is-text:not(:focus), .textarea.is-text:not(:focus) {
+  border-color: var(--bulma-text);
+}
+
+// input-variant-border-color-link (Bulma 0.8 behavior)
+.input.is-link:not(:focus), .textarea.is-link:not(:focus) {
+  border-color: var(--bulma-link);
+}
+
+// input-variant-border-color-primary (Bulma 0.8 behavior)
+.input.is-primary:not(:focus), .textarea.is-primary:not(:focus) {
+  border-color: var(--bulma-primary);
+}
+
+// input-variant-border-color-info (Bulma 0.8 behavior)
+.input.is-info:not(:focus), .textarea.is-info:not(:focus) {
+  border-color: var(--bulma-info);
+}
+
+// input-variant-border-color-success (Bulma 0.8 behavior)
+.input.is-success:not(:focus), .textarea.is-success:not(:focus) {
+  border-color: var(--bulma-success);
+}
+
+// input-variant-border-color-warning (Bulma 0.8 behavior)
+.input.is-warning:not(:focus), .textarea.is-warning:not(:focus) {
+  border-color: var(--bulma-warning);
+}
+
+// input-variant-border-color-danger (Bulma 0.8 behavior)
+.input.is-danger:not(:focus), .textarea.is-danger:not(:focus) {
+  border-color: var(--bulma-danger);
+}

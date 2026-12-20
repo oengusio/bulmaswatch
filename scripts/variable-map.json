@@ -97,29 +97,31 @@
     },
     "$input-color": {
       "emit": {
-        "cssvarHsl": {
-          "selector": ".control, .input, .textarea, .select",
-          "items": {
-            "--bulma-input-h": "h",
-            "--bulma-input-s": "s",
-            "--bulma-input-color-l": "l"
-          }
+        "raw": {
+          "selector": ".input, .textarea, .select select",
+          "declarations": [
+            {
+              "var": "$input-color",
+              "prop": "color"
+            }
+          ]
         }
       },
-      "note": "v1 input text = hsl(input-h, input-s, input-color-l)"
+      "note": "v0.8: .input/.textarea/.select select { color: $input-color } \u2014 raw rule (v1 composes text from input-h/s which collides with $input-background-color emits)"
     },
     "$input-background-color": {
       "emit": {
-        "cssvarHsl": {
-          "selector": ".control, .input, .textarea, .select",
-          "items": {
-            "--bulma-input-h": "h",
-            "--bulma-input-s": "s",
-            "--bulma-input-background-l": "l"
-          }
+        "raw": {
+          "selector": ".input, .textarea, .select select",
+          "declarations": [
+            {
+              "var": "$input-background-color",
+              "prop": "background-color"
+            }
+          ]
         }
       },
-      "note": "v1 input background = hsl(input-h, input-s, input-background-l + delta)"
+      "note": "v0.8: .input/.textarea/.select select { background-color: $input-background-color } \u2014 raw rule for the same collision reason"
     },
     "$link-active": {
       "emit": {
@@ -898,6 +900,140 @@
       "declarations": [
         {
           "literal": "background-color: var(--bulma-progress-bar-background-color);"
+        }
+      ]
+    },
+    {
+      "id": "file-label-color",
+      "always": true,
+      "note": "v0.8: .file-name and .file-cta text = $text; v1 composes them from scheme lightness (slightly different hue). Variant rules (0,2,0+) still override this.",
+      "selector": ".file-name, .file-cta",
+      "declarations": [
+        {
+          "var": "$text",
+          "prop": "color",
+          "fallback": "var(--bulma-text)"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-white",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-white:not(:focus), .textarea.is-white:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-white);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-black",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-black:not(:focus), .textarea.is-black:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-black);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-light",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-light:not(:focus), .textarea.is-light:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-light);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-dark",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-dark:not(:focus), .textarea.is-dark:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-dark);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-text",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-text:not(:focus), .textarea.is-text:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-text);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-link",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-link:not(:focus), .textarea.is-link:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-link);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-primary",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-primary:not(:focus), .textarea.is-primary:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-primary);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-info",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-info:not(:focus), .textarea.is-info:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-info);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-success",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-success:not(:focus), .textarea.is-success:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-success);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-warning",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-warning:not(:focus), .textarea.is-warning:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-warning);"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-border-color-danger",
+      "always": true,
+      "note": "v0.8: .input.is-X { border-color: $color }; v1 variant border-l composition dies when a theme defines $input-border-color literally. :not(:focus) keeps v1 focus styling in charge.",
+      "selector": ".input.is-danger:not(:focus), .textarea.is-danger:not(:focus)",
+      "declarations": [
+        {
+          "literal": "border-color: var(--bulma-danger);"
         }
       ]
     }
