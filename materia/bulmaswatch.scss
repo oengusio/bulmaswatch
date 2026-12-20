@@ -1,4 +1,29 @@
-/*! bulmaswatch v0.8.1 | MIT License */
-@import "variables";
-@import "bulma";
-@import "overrides";
+/*! bulmaswatch v1.0.0 | MIT License */
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" with (
+  $orange: vars.$orange,
+  $yellow: vars.$yellow,
+  $green: vars.$green,
+  $turquoise: vars.$turquoise,
+  $cyan: vars.$cyan,
+  $blue: vars.$blue,
+  $purple: vars.$purple,
+  $red: vars.$red,
+  $primary: vars.$primary,
+  $family-sans-serif: vars.$family-sans-serif,
+  $title-weight: vars.$title-weight,
+  $radius: vars.$radius,
+  $button-border-color: vars.$button-border-color,
+  $button-focus-border-color: vars.$button-focus-border-color,
+  $button-active-border-color: vars.$button-active-border-color,
+  $input-disabled-background-color: vars.$input-disabled-background-color,
+  $control-border-width: vars.$control-border-width,
+  $navbar-height: vars.$navbar-height,
+  $dropdown-content-shadow: vars.$dropdown-content-shadow,
+  $dropdown-content-radius: vars.$dropdown-content-radius,
+  $box-shadow: vars.$box-shadow,
+  $control-height: vars.$control-height,
+);
+@use "overrides";
+@use "cssvars";
+@use "compat";

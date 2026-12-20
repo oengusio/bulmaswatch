@@ -1,14 +1,19 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Lato:400,700,400italic&display=swap");
 }
 
 .section {
-  background-color: $grey-darker;
+  background-color: vars.$grey-darker;
 }
 
 hr {
-  height: $border-width;
+  height: vars.$control-border-width;
 }
 
 h6 {
@@ -17,7 +22,7 @@ h6 {
 }
 
 .hero {
-  background-color: $grey-dark;
+  background-color: vars.$grey-dark;
 }
 
 a {
@@ -25,27 +30,30 @@ a {
 }
 
 .content blockquote {
-  border-color: $grey;
+  border-color: vars.$grey;
 }
 
 .button {
   transition: all 200ms ease;
-  border-width: $border-width;
+  border-width: vars.$control-border-width;
 
   &.is-active,
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: 0 0 0 2px rgba($button-focus-border-color, 0.5);
+    box-shadow: 0 0 0 2px rgba(bulma.$button-focus-border-color, 0.5);
   }
 
   &.is-loading:after {
-    border-color: transparent transparent $button-border-color
-      $button-border-color;
+    border-color: transparent transparent vars.$button-border-color
+      vars.$button-border-color;
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       &.is-hovered,
@@ -65,14 +73,14 @@ a {
 }
 
 .label {
-  color: $grey-lighter;
+  color: vars.$grey-lighter;
 }
 
 .input,
 .textarea {
   transition: all 200ms ease;
   box-shadow: none;
-  border-width: $border-width;
+  border-width: vars.$control-border-width;
   padding-left: 1em;
   padding-right: 1em;
 }
@@ -80,7 +88,7 @@ a {
 .select {
   &:after,
   select {
-    border-width: $border-width;
+    border-width: vars.$control-border-width;
   }
 }
 
@@ -89,47 +97,50 @@ a {
     .button,
     .input,
     .select {
-      margin-right: -$border-width;
+      margin-right: - vars.$control-border-width;
     }
   }
 }
 
 .progress {
   &::-webkit-progress-value {
-    background-color: $grey;
+    background-color: vars.$grey;
   }
 
   &::-moz-progress-bar {
-    background-color: $grey;
+    background-color: vars.$grey;
   }
 }
 
 .card {
-  $card-border-color: lighten($grey-darker, 5);
-  border: $border-width solid $card-border-color;
-  border-radius: $radius;
+  $card-border-color: lighten(vars.$grey-darker, 5);
+  border: vars.$control-border-width solid $card-border-color;
+  border-radius: vars.$radius;
 
   .card-image {
     img {
-      border-radius: $radius $radius 0 0;
+      border-radius: vars.$radius vars.$radius 0 0;
     }
   }
 
   .card-header {
-    border-radius: $radius $radius 0 0;
+    border-radius: vars.$radius vars.$radius 0 0;
   }
 
   .card-footer,
   .card-footer-item {
-    border-width: $border-width;
+    border-width: vars.$control-border-width;
     border-color: $card-border-color;
   }
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -141,7 +152,7 @@ a {
 }
 
 .tag {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 }
 
 .menu-list {
@@ -151,42 +162,45 @@ a {
 }
 
 .modal-card-body {
-  background-color: $grey-darker;
+  background-color: vars.$grey-darker;
 }
 
 .modal-card-foot,
 .modal-card-head {
-  border-color: $grey-dark;
+  border-color: vars.$grey-dark;
 }
 
 .message-header {
-  font-weight: $weight-bold;
+  font-weight: bulma.$weight-bold;
 }
 
 .message-body {
-  border-width: $border-width;
-  border-color: $grey;
+  border-width: vars.$control-border-width;
+  border-color: vars.$grey;
 }
 
 .navbar {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 
   &.is-transparent {
     background-color: transparent;
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
       background-color: inherit;
     }
   }
 
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
-      @include until($navbar-breakpoint) {
+      @include mx.until(bulma.$navbar-breakpoint) {
         .navbar-item,
         .navbar-link {
           color: rgba($color-invert, 0.75);
@@ -203,78 +217,78 @@ a {
 .pagination-link,
 .pagination-next,
 .pagination-previous {
-  border-width: $border-width;
+  border-width: vars.$control-border-width;
 }
 
 .panel-block,
 .panel-heading,
 .panel-tabs {
-  border-width: $border-width;
+  border-width: vars.$control-border-width;
 
   &:first-child {
-    border-top-width: $border-width;
+    border-top-width: vars.$control-border-width;
   }
 }
 
 .panel-heading {
-  font-weight: $weight-bold;
+  font-weight: bulma.$weight-bold;
 }
 
 .panel-tabs {
   a {
-    border-width: $border-width;
-    margin-bottom: -$border-width;
+    border-width: vars.$control-border-width;
+    margin-bottom: - vars.$control-border-width;
 
     &.is-active {
-      border-bottom-color: $link-active;
+      border-bottom-color: vars.$link-active;
     }
   }
 }
 
 .panel-block {
   &:hover {
-    color: $link-hover;
+    color: vars.$link-hover;
 
     .panel-icon {
-      color: $link-hover;
+      color: vars.$link-hover;
     }
   }
 
   &.is-active {
     .panel-icon {
-      color: $link-active;
+      color: vars.$link-active;
     }
   }
 }
 
 .tabs {
   a {
-    border-bottom-width: $border-width;
-    margin-bottom: -$border-width;
+    border-bottom-width: vars.$control-border-width;
+    margin-bottom: - vars.$control-border-width;
   }
 
   ul {
-    border-bottom-width: $border-width;
+    border-bottom-width: vars.$control-border-width;
   }
 
   &.is-boxed {
     a {
-      border-width: $border-width;
+      border-width: vars.$control-border-width;
     }
 
     li.is-active a {
-      background-color: $background;
+      background-color: vars.$background;
     }
   }
 
   &.is-toggle {
     li a {
-      border-width: $border-width;
+      border-width: vars.$control-border-width;
       margin-bottom: 0;
     }
 
     li + li {
-      margin-left: -$border-width;
+      margin-left: - vars.$control-border-width;
     }
   }
 }

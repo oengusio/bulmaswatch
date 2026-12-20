@@ -23,7 +23,7 @@ $family-sans-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
 $title-color: $primary-dark;
 $title-weight: 500;
-$title-weight-bold: 700;
+/* bulmaswatch v1: dropped $title-weight-bold — never existed in Bulma 0.8.1; dead code (v1 equivalent would be $title-strong-weight) */
 
 $subtitle-weight: 300;
 $subtitle-strong-color: 500;

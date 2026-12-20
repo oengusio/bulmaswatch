@@ -1,4 +1,5 @@
-/*! bulmaswatch v0.8.1 | MIT License */
-@import "variables";
-@import "bulma";
-@import "overrides";
+/*! bulmaswatch v1.0.0 | MIT License */
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode";
+@use "overrides";
+@use "compat";

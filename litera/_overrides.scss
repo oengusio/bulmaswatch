@@ -1,5 +1,10 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Raleway:400,700&display=swap");
 }
 
@@ -25,11 +30,14 @@ a {
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: 0 0 0 2px rgba($button-active-border-color, 0.3);
+    box-shadow: 0 0 0 2px rgba(bulma.$button-active-border-color, 0.3);
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       &.is-active,
@@ -44,10 +52,10 @@ a {
 
 .content {
   font-size: 1.1rem;
-  font-family: $family-serif;
+  font-family: vars.$family-serif;
 
   .button {
-    font-family: $family-sans-serif;
+    font-family: bulma.$family-sans-serif;
   }
 }
 
@@ -65,7 +73,7 @@ h4,
 h5,
 h6 {
   font-weight: 700;
-  font-family: $family-heading;
+  font-family: vars.$family-heading;
 }
 
 blockquote {
@@ -79,9 +87,12 @@ blockquote {
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -93,22 +104,22 @@ blockquote {
 }
 
 .navbar {
-  border: 1px solid $border;
+  border: 1px solid bulma.$border;
 }
 
 .hero {
   .navbar {
     border: none;
-    box-shadow: 0 1px 0 rgba($border, 0.25);
+    box-shadow: 0 1px 0 rgba(bulma.$border, 0.25);
   }
 }
 
 .card {
-  $card-border-color: $grey-darker;
-  box-shadow: 0 0 1px $grey-light;
+  $card-border-color: vars.$grey-darker;
+  box-shadow: 0 0 1px vars.$grey-light;
 
   .card-header {
     box-shadow: none;
-    border-bottom: 1px solid $grey-lighter;
+    border-bottom: 1px solid vars.$grey-lighter;
   }
 }

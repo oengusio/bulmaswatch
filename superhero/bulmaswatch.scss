@@ -1,4 +1,57 @@
-/*! bulmaswatch v0.8.1 | MIT License */
-@import "variables";
-@import "bulma";
-@import "overrides";
+/*! bulmaswatch v1.0.0 | MIT License */
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" with (
+  $grey-darker: vars.$grey-darker,
+  $grey-dark: vars.$grey-dark,
+  $grey: vars.$grey,
+  $grey-light: vars.$grey-light,
+  $grey-lighter: vars.$grey-lighter,
+  $orange: vars.$orange,
+  $yellow: vars.$yellow,
+  $green: vars.$green,
+  $blue: vars.$blue,
+  $red: vars.$red,
+  $primary: vars.$primary,
+  $dark: vars.$dark,
+  $title-color: vars.$title-color,
+  $title-weight: vars.$title-weight,
+  $subtitle-strong-color: vars.$subtitle-strong-color,
+  $subtitle-color: vars.$subtitle-color,
+  $background: vars.$background,
+  $body-background-color: vars.$body-background-color,
+  $footer-background-color: vars.$footer-background-color,
+  $border: vars.$border,
+  $family-sans-serif: vars.$family-sans-serif,
+  $text: vars.$text,
+  $text-strong: vars.$text-strong,
+  $text-weak: vars.$text-weak,
+  $box-background-color: vars.$box-background-color,
+  $card-background-color: vars.$card-background-color,
+  $card-header-background-color: vars.$card-header-background-color,
+  $card-footer-background-color: vars.$card-footer-background-color,
+  $link: vars.$link,
+  $button-border-color: vars.$button-border-color,
+  $button-active-border-color: vars.$button-active-border-color,
+  $radius: vars.$radius,
+  $radius-small: vars.$radius-small,
+  $input-icon-color: vars.$input-icon-color,
+  $table-color: vars.$table-color,
+  $table-background-color: vars.$table-background-color,
+  $table-cell-border-color: vars.$table-cell-border-color,
+  $table-row-hover-background-color: vars.$table-row-hover-background-color,
+  $table-striped-row-even-background-color: vars.$table-striped-row-even-background-color,
+  $table-striped-row-even-hover-background-color: vars.$table-striped-row-even-hover-background-color,
+  $navbar-background-color: vars.$navbar-background-color,
+  $navbar-item-color: vars.$navbar-item-color,
+  $navbar-dropdown-background-color: vars.$navbar-dropdown-background-color,
+  $navbar-dropdown-arrow: vars.$navbar-dropdown-arrow,
+  $dropdown-content-background-color: vars.$dropdown-content-background-color,
+  $tabs-toggle-link-active-background-color: vars.$tabs-toggle-link-active-background-color,
+  $tabs-toggle-link-active-border-color: vars.$tabs-toggle-link-active-border-color,
+  $tabs-toggle-link-active-color: vars.$tabs-toggle-link-active-color,
+  $tabs-boxed-link-active-background-color: vars.$tabs-boxed-link-active-background-color,
+  $progress-bar-background-color: vars.$progress-bar-background-color,
+);
+@use "overrides";
+@use "cssvars";
+@use "compat";

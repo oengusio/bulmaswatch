@@ -41,7 +41,7 @@ $title-weight: 500;
 $subtitle-weight: 400;
 $subtitle-color: $grey-dark;
 
-$border-width: 2px;
+$control-border-width: 2px;
 $border: $grey-dark;
 
 $body-background-color: $grey-darker;
@@ -53,7 +53,7 @@ $subtitle-color: $grey-alt;
 $subtitle-strong-color: $grey-light;
 
 $text: $grey;
-$text-light: lighten($text, 10);
+$text-weak: lighten($text, 10);
 $text-strong: darken($text, 5);
 
 $box-shadow: none;
@@ -61,13 +61,13 @@ $box-background-color: $grey-dark;
 
 $card-shadow: none;
 $card-background-color: $grey-darker;
-$card-header-box-shadow: none;
+/* bulmaswatch v1: dropped $card-header-box-shadow — Bulma 0.8.1 uses $card-header-shadow (still configurable in v1, passed through automatically) */
 $card-header-background-color: rgba($black-bis, 0.2);
 $card-footer-background-color: rgba($black-bis, 0.2);
 
 $link: $yellow;
 $link-hover: $grey-light;
-$link-hover-border: $grey-light;
+/* bulmaswatch v1: dropped $link-hover-border — never existed in Bulma 0.8.1 — dead code */
 $link-focus: darken($grey-light, 10);
 $link-focus-border: $grey-light;
 $link-active: darken($grey-light, 10);
@@ -87,9 +87,9 @@ $input-disabled-background-color: $grey-dark;
 $input-disabled-border-color: $grey-dark;
 
 $table-color: $text;
-$table-head-color: $grey-lighter;
+/* bulmaswatch v1: dropped $table-head-color — never existed in Bulma 0.8.1; dead code */
 $table-background-color: $grey-dark;
-$table-cell-border: 1px solid $grey;
+$table-cell-border-color: $grey;
 
 $table-row-hover-background-color: $grey-darker;
 $table-striped-row-even-background-color: $grey-darker;

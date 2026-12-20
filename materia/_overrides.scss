@@ -1,10 +1,15 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap");
 }
 
 hr {
-  background-color: lighten($grey-lighter, 5);
+  background-color: lighten(bulma.$grey-lighter, 5);
 }
 
 .content {
@@ -13,7 +18,7 @@ hr {
 
 .button {
   border-radius: 3px;
-  box-shadow: $shadow;
+  box-shadow: vars.$shadow;
   text-transform: uppercase;
   font-weight: 500;
   transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -25,12 +30,12 @@ hr {
   &.is-hovered,
   &:hover {
     border-color: transparent;
-    background-color: darken($button-background-color, 5);
+    background-color: darken(vars.$button-background-color, 5);
   }
 
   &.is-active,
   &:active {
-    box-shadow: $shadow-large;
+    box-shadow: vars.$shadow-large;
   }
 
   &.is-focused,
@@ -38,9 +43,12 @@ hr {
     border-color: transparent;
   }
 
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       &.is-hovered,
@@ -50,7 +58,7 @@ hr {
 
       &.is-active,
       &:active {
-        box-shadow: $shadow-large;
+        box-shadow: vars.$shadow-large;
       }
     }
   }
@@ -87,7 +95,7 @@ hr {
   border: none;
   padding-left: 0;
   padding-right: 0;
-  box-shadow: inset 0 -1px 0 $grey-lighter;
+  box-shadow: inset 0 -1px 0 bulma.$grey-lighter;
   transition: all 300ms;
 
   &.is-small {
@@ -98,9 +106,9 @@ hr {
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: inset 0 -2px 0 $input-focus-border-color;
+    box-shadow: inset 0 -2px 0 vars.$input-focus-border-color;
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
 
     &.is-#{$name} {
@@ -118,7 +126,7 @@ hr {
   &.is-disabled,
   &[disabled],
   &[readonly] {
-    border-bottom: 1px dotted $grey-lighter;
+    border-bottom: 1px dotted bulma.$grey-lighter;
     cursor: not-allowed;
   }
 }
@@ -130,14 +138,14 @@ hr {
 .select select {
   border: none;
   border-radius: 0;
-  box-shadow: inset 0 -1px 0 $grey-lighter;
+  box-shadow: inset 0 -1px 0 bulma.$grey-lighter;
   transition: all 300ms;
 
   &.is-active,
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: inset 0 -2px 0 $input-focus-border-color;
+    box-shadow: inset 0 -2px 0 vars.$input-focus-border-color;
   }
 }
 
@@ -163,8 +171,8 @@ hr {
 }
 
 .progress {
-  height: $size-7;
-  border-radius: $radius;
+  height: bulma.$size-7;
+  border-radius: vars.$radius;
 
   &.is-small {
     height: 0.5rem;
@@ -172,7 +180,7 @@ hr {
 }
 
 .card {
-  box-shadow: $shadow;
+  box-shadow: vars.$shadow;
 
   .card-header {
     box-shadow: none;
@@ -189,22 +197,25 @@ hr {
 .menu {
   .menu-list {
     a {
-      border-radius: $radius;
-      padding: $size-7;
+      border-radius: vars.$radius;
+      padding: bulma.$size-7;
 
       &.is-active {
         background-color: transparent;
-        color: $link;
+        color: bulma.$link;
       }
     }
   }
 }
 
 .notification {
-  box-shadow: $shadow;
-  @each $name, $pair in $colors {
+  box-shadow: vars.$shadow;
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -217,7 +228,7 @@ hr {
 
 .modal {
   .modal-background {
-    background-color: rgba($black, 0.6);
+    background-color: rgba(bulma.$black, 0.6);
   }
 
   .modal-card {
@@ -228,27 +239,30 @@ hr {
 
 .navbar {
   &:not(.is-transparent) {
-    box-shadow: $shadow;
+    box-shadow: vars.$shadow;
   }
 
   .has-dropdown .navbar-item {
-      @include from($navbar-breakpoint) {
-      color: $text;
+      @include mx.from(bulma.$navbar-breakpoint) {
+      color: bulma.$text;
     }
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
       background-color: inherit;
     }
   }
 
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
-      @include until($navbar-breakpoint) {
+      @include mx.until(bulma.$navbar-breakpoint) {
         .navbar-menu {
           .navbar-item,
           .navbar-link {
@@ -265,36 +279,36 @@ hr {
 
 .tabs {
   .is-active a {
-    box-shadow: inset 0 -1px 0 $link;
+    box-shadow: inset 0 -1px 0 bulma.$link;
   }
 
   &.is-boxed {
     .is-active a {
       border-top: 0;
-      box-shadow: inset 0 2px 0 $link;
+      box-shadow: inset 0 2px 0 bulma.$link;
     }
   }
 }
 
 .panel {
-  box-shadow: $shadow;
+  box-shadow: vars.$shadow;
 
   .panel-block,
   .panel-heading,
   .panel-tabs {
-    border-radius: $radius;
+    border-radius: vars.$radius;
     border: none;
-    padding: $size-7;
+    padding: bulma.$size-7;
   }
 
   .panel-block.is-active {
-    color: $primary;
+    color: vars.$primary;
   }
 
   .panel-tabs {
     a:hover {
-      border-color: $link-hover;
-      color: $link-hover;
+      border-color: vars.$link-hover;
+      color: vars.$link-hover;
     }
   }
 }

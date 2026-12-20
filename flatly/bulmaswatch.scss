@@ -1,4 +1,45 @@
-/*! bulmaswatch v0.8.1 | MIT License */
-@import "variables";
-@import "bulma";
-@import "overrides";
+/*! bulmaswatch v1.0.0 | MIT License */
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" with (
+  $grey: vars.$grey,
+  $grey-light: vars.$grey-light,
+  $grey-lighter: vars.$grey-lighter,
+  $orange: vars.$orange,
+  $yellow: vars.$yellow,
+  $green: vars.$green,
+  $turquoise: vars.$turquoise,
+  $blue: vars.$blue,
+  $purple: vars.$purple,
+  $red: vars.$red,
+  $white-ter: vars.$white-ter,
+  $primary: vars.$primary,
+  $family-sans-serif: vars.$family-sans-serif,
+  $family-monospace: vars.$family-monospace,
+  $radius-small: vars.$radius-small,
+  $radius: vars.$radius,
+  $radius-large: vars.$radius-large,
+  $size-7: vars.$size-7,
+  $title-weight: vars.$title-weight,
+  $subtitle-weight: vars.$subtitle-weight,
+  $subtitle-color: vars.$subtitle-color,
+  $control-border-width: vars.$control-border-width,
+  $body-size: vars.$body-size,
+  $footer-background-color: vars.$footer-background-color,
+  $text: vars.$text,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
+  $box-color: vars.$box-color,
+  $box-background-color: vars.$box-background-color,
+  $box-shadow: vars.$box-shadow,
+  $link: vars.$link,
+  $button-active-color: vars.$button-active-color,
+  $navbar-height: vars.$navbar-height,
+  $navbar-background-color: vars.$navbar-background-color,
+  $navbar-item-color: vars.$navbar-item-color,
+  $navbar-dropdown-arrow: vars.$navbar-dropdown-arrow,
+  $navbar-dropdown-background-color: vars.$navbar-dropdown-background-color,
+  $control-height: vars.$control-height,
+);
+@use "overrides";
+@use "cssvars";
+@use "compat";

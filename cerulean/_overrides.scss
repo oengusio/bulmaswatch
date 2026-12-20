@@ -1,4 +1,9 @@
 // Overrides
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
 @mixin btn-gradient($color) {
   background-image: linear-gradient(
     180deg,
@@ -9,9 +14,12 @@
 }
 
 .button {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
     &.is-#{$name} {
       &:not(.is-outlined):not(.is-inverted) {
         @include btn-gradient($color);
@@ -31,18 +39,21 @@
 }
 
 .card {
-  box-shadow: 0 0 0 1px $border;
-  background-color: $white-bis;
+  box-shadow: 0 0 0 1px bulma.$border;
+  background-color: bulma.$white-bis;
   .card-header {
     box-shadow: none;
-    border-bottom: 1px solid $border;
+    border-bottom: 1px solid bulma.$border;
   }
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
     $color-lightning: max((100% - lightness($color)) - 2%, 0%);
     &.is-#{$name} {
       background-color: lighten($color, $color-lightning);
@@ -53,10 +64,10 @@
 }
 
 .navbar:not(.is-transparent) {
-  @include btn-gradient($primary);
+  @include btn-gradient(vars.$primary);
   .navbar-item,
   .navbar-link {
-    color: $white;
+    color: bulma.$white;
     &.has-dropdown:hover .navbar-link,
     &:hover {
       background-color: rgba(#000, 0.05);
@@ -70,30 +81,33 @@
     background-color: rgba(#000, 0.05);
   }
   .navbar-link::after {
-    border-color: $white;
+    border-color: bulma.$white;
   }
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
-      background-color: $primary;
-      @include btn-gradient($primary);
+      background-color: vars.$primary;
+      @include btn-gradient(vars.$primary);
     }
   }
-    @include from($navbar-breakpoint) {
+    @include mx.from(bulma.$navbar-breakpoint) {
     .navbar-dropdown .navbar-item {
-      color: $grey-dark;
+      color: bulma.$grey-dark;
     }
   }
   .navbar-burger {
     span {
-      background-color: $white;
+      background-color: bulma.$white;
     }
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
     &.is-#{$name} {
       @include btn-gradient($color);
-      @include until($navbar-breakpoint) {
+      @include mx.until(bulma.$navbar-breakpoint) {
         .navbar-menu {
           background-color: $color;
           @include btn-gradient($color);
@@ -122,11 +136,14 @@
 
 .hero {
   .navbar:not(.is-transparent) {
-    @include btn-gradient($primary);
+    @include btn-gradient(vars.$primary);
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
     &.is-#{$name} {
       .navbar {
         @include btn-gradient($color);
@@ -148,13 +165,13 @@
           background-color: $color-invert;
         }
       }
-      @include until($navbar-breakpoint) {
+      @include mx.until(bulma.$navbar-breakpoint) {
         .navbar-menu {
           background-color: $color;
           @include btn-gradient($color);
         }
       }
-        @include from($navbar-breakpoint) {
+        @include mx.from(bulma.$navbar-breakpoint) {
         .navbar-dropdown a.navbar-item:hover {
           color: $color-invert;
         }

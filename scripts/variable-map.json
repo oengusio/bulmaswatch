@@ -1,0 +1,960 @@
+{
+  "_comment": "Curated knowledge for migrating bulmaswatch themes from Bulma 0.8.x variable names to Bulma 1.x. Used by scripts/generate.mjs. Variables that are !default-configurable in Bulma 1.x are passed through automatically and do NOT need an entry here.",
+  "rename": {
+    "$text-light": "$text-weak",
+    "$table-cell-border": {
+      "to": "$table-cell-border-color",
+      "value": "color"
+    },
+    "$input-disabled-border": "$input-disabled-border-color",
+    "$box-background": "$box-background-color",
+    "$border-width": "$control-border-width",
+    "$pagination-disabled": "$pagination-disabled-color"
+  },
+  "_rename_notes": {
+    "$table-cell-border": "v0.8 shorthand '1px solid X' -> v1 color-only variable; value transform extracts the color token",
+    "$border-width": "v1 has no $border-width; themes used it for controls (hr height, button/input border-width) -> $control-border-width"
+  },
+  "dead": {
+    "$button-focus": "never existed in Bulma 0.8.1 (closest: $button-focus-color / $button-focus-border-color)",
+    "$table-head": "Bulma 0.8.1 uses $table-head-cell-color; this was dead code",
+    "$table-head-color": "never existed in Bulma 0.8.1; dead code",
+    "$card-header-box-shadow": "Bulma 0.8.1 uses $card-header-shadow (still configurable in v1, passed through automatically)",
+    "$title-weight-bold": "never existed in Bulma 0.8.1; dead code (v1 equivalent would be $title-strong-weight)",
+    "$pagination-current-border": "Bulma 0.8.1 uses $pagination-current-border-color; this was dead code",
+    "$button-hover-border": "never existed in Bulma 0.8.1 \u2014 dead code",
+    "$button-hover-border-color": "never existed in Bulma 0.8.1 \u2014 dead code",
+    "$button-focus-color": "never existed in Bulma 0.8.1 (v0.8.1 has $button-focus-border-color, still configurable in v1) \u2014 dead code",
+    "$link-hover-border": "never existed in Bulma 0.8.1 \u2014 dead code",
+    "$border-hover": "never existed in Bulma 0.8.1 \u2014 dead code"
+  },
+  "local": [
+    "$bulmaswatch-import-font",
+    "$primary-dark",
+    "$primary-light",
+    "$grey-accent",
+    "$grey-alt",
+    "$family-heading",
+    "$family-serif",
+    "$font-heading",
+    "$shadow",
+    "$shadow-large",
+    "$thickness",
+    "$info-invert",
+    "$orange-invert",
+    "$warning-invert",
+    "$yellow-invert",
+    "$link-invert",
+    "$card-shadow",
+    "$link-hover",
+    "$link-focus",
+    "$button-hover-color",
+    "$input-hover-color",
+    "$input-icon-active-color"
+  ],
+  "_local_notes": "Theme-local helpers: kept in _variables.scss, never passed to Bulma. $*-invert vars feed the ported override CSS (v1's $colors map no longer carries invert pairs). $link-hover/$link-focus/$button-hover-color/$input-hover-color/$input-icon-active-color were declared by Bulma 0.8.1 but never consumed by its base CSS (verified) \u2014 dead hooks; themes may still reference them in their own overrides.",
+  "loopVars": [
+    "$name",
+    "$pair",
+    "$color",
+    "$color-invert",
+    "$color-lightning",
+    "$color-luminance",
+    "$c",
+    "$darken-percentage",
+    "$desaturate-percentage",
+    "$glow",
+    "$transition",
+    "$i",
+    "$j",
+    "$k",
+    "$n",
+    "$item",
+    "$value",
+    "$key",
+    "$v",
+    "$x",
+    "$y"
+  ],
+  "removed": {
+    "$button-background-color": {
+      "emit": {
+        "cssvarHsl": {
+          "selector": ".button",
+          "items": {
+            "--bulma-button-h": "h",
+            "--bulma-button-s": "s",
+            "--bulma-button-l": "l",
+            "--bulma-button-background-l": "l"
+          }
+        }
+      },
+      "note": "v1 composes .button background from --bulma-button-h/s/background-l; is-* variants re-set these at higher precedence"
+    },
+    "$button-color": {
+      "emit": null,
+      "note": "MANUAL: v1 composes button text as hsl(button-h, button-s, button-color-l) - same hue/sat as the background, so a different-hued text color needs raw CSS scoped to avoid breaking is-* variants"
+    },
+    "$input-color": {
+      "emit": {
+        "cssvarHsl": {
+          "selector": ".control, .input, .textarea, .select",
+          "items": {
+            "--bulma-input-h": "h",
+            "--bulma-input-s": "s",
+            "--bulma-input-color-l": "l"
+          }
+        }
+      },
+      "note": "v1 input text = hsl(input-h, input-s, input-color-l)"
+    },
+    "$input-background-color": {
+      "emit": {
+        "cssvarHsl": {
+          "selector": ".control, .input, .textarea, .select",
+          "items": {
+            "--bulma-input-h": "h",
+            "--bulma-input-s": "s",
+            "--bulma-input-background-l": "l"
+          }
+        }
+      },
+      "note": "v1 input background = hsl(input-h, input-s, input-background-l + delta)"
+    },
+    "$link-active": {
+      "emit": {
+        "cssvar": [
+          "--bulma-link-active"
+        ]
+      },
+      "note": "registered cssvar exists in v1 (also feeds .button active color, same coupling as v0.8)"
+    },
+    "$link-active-border": {
+      "emit": {
+        "cssvar": [
+          "--bulma-link-active-border"
+        ]
+      },
+      "note": "registered cssvar exists in v1"
+    },
+    "$link-focus-border": {
+      "emit": {
+        "cssvar": [
+          "--bulma-link-focus-border"
+        ]
+      },
+      "note": "registered cssvar exists in v1 (feeds .button focus border)"
+    },
+    "$dropdown-item-color": {
+      "emit": {
+        "cssvarHsl": {
+          "selector": ".dropdown",
+          "items": {
+            "--bulma-dropdown-item-h": "h",
+            "--bulma-dropdown-item-s": "s",
+            "--bulma-dropdown-item-color-l": "l"
+          }
+        }
+      },
+      "note": "v1 dropdown-item color = hsl(dropdown-item-h, dropdown-item-s, dropdown-item-color-l)"
+    },
+    "$dropdown-item-hover-color": {
+      "emit": null,
+      "note": "MANUAL: v1 hover = background/border l-deltas"
+    },
+    "$navbar-divider-background-color": {
+      "emit": null,
+      "note": "MANUAL: raw '.navbar-divider { background-color: ... }' (no variants to break)"
+    },
+    "$navbar-dropdown-border-top": {
+      "emit": null,
+      "note": "MANUAL: v1 dropped the dropdown border-top entirely; re-add with raw CSS for fidelity"
+    },
+    "$navbar-dropdown-item-active-background-color": {
+      "emit": null,
+      "note": "MANUAL: raw CSS on '.navbar-dropdown .navbar-item.is-active/.is-selected'"
+    },
+    "$navbar-dropdown-item-active-color": {
+      "emit": null,
+      "note": "MANUAL: raw CSS"
+    },
+    "$navbar-dropdown-item-hover-background-color": {
+      "emit": null,
+      "note": "MANUAL: raw CSS on ':hover' (v1 uses shared item-background-l-delta)"
+    },
+    "$navbar-dropdown-item-hover-color": {
+      "emit": null,
+      "note": "MANUAL: raw CSS"
+    },
+    "$navbar-item-active-background-color": {
+      "emit": null,
+      "note": "MANUAL: v1 is-active sets --bulma-navbar-item-selected-* vars; raw CSS or selected-* vars"
+    },
+    "$navbar-item-active-color": {
+      "emit": null,
+      "note": "MANUAL: v1 is-active sets --bulma-navbar-item-selected-color-l; raw CSS or that var"
+    },
+    "$navbar-item-hover-background-color": {
+      "emit": null,
+      "note": "MANUAL: v1 hover uses background-l-delta (+background-a); rgba values need raw CSS"
+    },
+    "$navbar-item-hover-color": {
+      "emit": null,
+      "note": "MANUAL: raw CSS on '.navbar-item:hover'"
+    },
+    "$panel-heading-background-color": {
+      "emit": null,
+      "note": "MANUAL: raw '.panel-heading { background-color: ... }' (no variants to break)"
+    },
+    "$pagination-background-color": {
+      "emit": null,
+      "note": "MANUAL: v1 redesigned pagination (rounded, background-based); raw CSS per theme"
+    },
+    "$pagination-border-color": {
+      "emit": null,
+      "note": "MANUAL: v1 pagination items default to border-color transparent; raw CSS per theme"
+    },
+    "$pagination-color": {
+      "emit": null,
+      "note": "MANUAL: raw CSS per theme"
+    },
+    "$menu-item-active-background-color": {
+      "emit": null,
+      "note": "MANUAL: check v1 menu-list is-active styling; raw CSS"
+    },
+    "$file-cta-background-color": {
+      "emit": {
+        "cssvarHsl": {
+          "selector": ".file",
+          "items": {
+            "--bulma-file-h": "h",
+            "--bulma-file-s": "s",
+            "--bulma-file-background-l": "l"
+          }
+        }
+      },
+      "note": "v1 file-cta background = hsl(file-h, file-s, background-l + delta); h/s also feed text color composition - verify visually"
+    }
+  },
+  "_removed_notes": "emit: null = generator keeps the theme-local definition (so ported overrides can still reference vars.$x), reports it as MANUAL, and writes a TODO comment into _cssvars.scss. cssvar = literal value written to :root. cssvarHsl = value resolved to a color, then decomposed into hue/saturation/lightness targets (h/s/l keys). Values referencing other theme vars or bulma vars are resolved by evaluating with dart-sass at generation time.",
+  "removedRefs": {
+    "$primary-invert": "v0.8 derived variable, gone in v1 - themes referencing it in overrides must define it locally (e.g. $primary-invert: #fff) or inline the value",
+    "$input-focus-border-color": "gone in v1 (input focus uses h/s/l + delta system) - materia styles it raw; inline the literal",
+    "$input-focus-box-shadow-color": "gone in v1 (v1: $input-focus-shadow-alpha / $input-focus-shadow-size, both configurable) - lumen: pass through the v1 vars instead",
+    "$input-focus-box-shadow-size": "gone in v1 (v1: $input-focus-shadow-size) - lumen: pass through the v1 var instead",
+    "$text": "still exists in v1 (passthrough)"
+  },
+  "compatRules": [
+    {
+      "id": "navbar-item-hover",
+      "when": [
+        "$navbar-item-hover-background-color",
+        "$navbar-item-hover-color"
+      ],
+      "selector": "a.navbar-item:focus, a.navbar-item:focus-within, a.navbar-item:hover, a.navbar-item.is-active, .navbar-link:focus, .navbar-link:focus-within, .navbar-link:hover, .navbar-link.is-active",
+      "declarations": [
+        {
+          "var": "$navbar-item-hover-background-color",
+          "prop": "background-color"
+        },
+        {
+          "var": "$navbar-item-hover-color",
+          "prop": "color"
+        }
+      ]
+    },
+    {
+      "id": "navbar-item-active-color",
+      "media": "navbar-desktop",
+      "when": [
+        "$navbar-item-active-color"
+      ],
+      "selector": "a.navbar-item.is-active, .navbar-link.is-active",
+      "declarations": [
+        {
+          "var": "$navbar-item-active-color",
+          "prop": "color"
+        }
+      ]
+    },
+    {
+      "id": "navbar-item-active-bg",
+      "media": "navbar-desktop",
+      "when": [
+        "$navbar-item-active-background-color"
+      ],
+      "selector": "a.navbar-item.is-active:not(:focus):not(:hover), .navbar-link.is-active:not(:focus):not(:hover)",
+      "declarations": [
+        {
+          "var": "$navbar-item-active-background-color",
+          "prop": "background-color"
+        }
+      ]
+    },
+    {
+      "id": "navbar-dropdown-item-hover",
+      "when": [
+        "$navbar-dropdown-item-hover-background-color",
+        "$navbar-dropdown-item-hover-color"
+      ],
+      "selector": ".navbar-dropdown a.navbar-item:not(.is-active):not(.is-selected):focus, .navbar-dropdown a.navbar-item:not(.is-active):not(.is-selected):hover",
+      "declarations": [
+        {
+          "var": "$navbar-dropdown-item-hover-background-color",
+          "prop": "background-color"
+        },
+        {
+          "var": "$navbar-dropdown-item-hover-color",
+          "prop": "color"
+        }
+      ]
+    },
+    {
+      "id": "navbar-dropdown-item-active",
+      "when": [
+        "$navbar-dropdown-item-active-background-color",
+        "$navbar-dropdown-item-active-color"
+      ],
+      "selector": ".navbar-dropdown a.navbar-item.is-active",
+      "declarations": [
+        {
+          "var": "$navbar-dropdown-item-active-background-color",
+          "prop": "background-color"
+        },
+        {
+          "var": "$navbar-dropdown-item-active-color",
+          "prop": "color"
+        }
+      ]
+    },
+    {
+      "id": "navbar-dropdown-border-top",
+      "when": [
+        "$navbar-dropdown-border-top"
+      ],
+      "selector": ".navbar-dropdown",
+      "declarations": [
+        {
+          "var": "$navbar-dropdown-border-top",
+          "prop": "border-top"
+        }
+      ]
+    },
+    {
+      "id": "navbar-divider",
+      "when": [
+        "$navbar-divider-background-color"
+      ],
+      "selector": ".navbar-divider",
+      "declarations": [
+        {
+          "var": "$navbar-divider-background-color",
+          "prop": "background-color"
+        }
+      ]
+    },
+    {
+      "id": "pagination-items",
+      "when": [
+        "$pagination-color",
+        "$pagination-border-color"
+      ],
+      "selector": ".pagination-previous, .pagination-next, .pagination-link",
+      "declarations": [
+        {
+          "var": "$pagination-border-color",
+          "prop": "border-color"
+        },
+        {
+          "var": "$pagination-color",
+          "prop": "color"
+        }
+      ]
+    },
+    {
+      "id": "panel-heading",
+      "when": [
+        "$panel-heading-background-color"
+      ],
+      "selector": ".panel-heading",
+      "declarations": [
+        {
+          "var": "$panel-heading-background-color",
+          "prop": "background-color"
+        }
+      ]
+    },
+    {
+      "id": "menu-item-active",
+      "when": [
+        "$menu-item-active-background-color"
+      ],
+      "selector": ".menu-list a.is-active",
+      "declarations": [
+        {
+          "var": "$menu-item-active-background-color",
+          "prop": "background-color"
+        }
+      ]
+    },
+    {
+      "id": "dropdown-item-hover",
+      "when": [
+        "$dropdown-item-hover-background-color",
+        "$dropdown-item-hover-color"
+      ],
+      "selector": ".dropdown-item:hover, button.dropdown-item:hover",
+      "declarations": [
+        {
+          "var": "$dropdown-item-hover-background-color",
+          "prop": "background-color"
+        },
+        {
+          "var": "$dropdown-item-hover-color",
+          "prop": "color"
+        }
+      ]
+    },
+    {
+      "id": "button-default-color",
+      "when": [
+        "$button-color"
+      ],
+      "selector": ".button:not(.is-white):not(.is-black):not(.is-light):not(.is-dark):not(.is-text):not(.is-primary):not(.is-link):not(.is-info):not(.is-success):not(.is-warning):not(.is-danger)",
+      "declarations": [
+        {
+          "var": "$button-color",
+          "prop": "color"
+        }
+      ],
+      "note": "v0.8 base '.button { color: $button-color }' for non-variant buttons; :not chain keeps v1's is-* variant coloring intact"
+    },
+    {
+      "id": "button-outlined-hover-width",
+      "always": true,
+      "note": "Stock Bulma v1 doubles the outlined border-width on hover (max(1px,.0625em) -> max(2px,.125em)), which grows the button and makes it jump. Freeze the width; v1's hover border-color delta + outer shadow still apply.",
+      "selector": ".button.is-outlined:hover, .button.is-outlined.is-hovered, .button.is-outlined:focus, .button.is-outlined:focus-within, .button.is-outlined.is-focused",
+      "declarations": [
+        {
+          "literal": "--bulma-button-border-width: max(1px, 0.0625em);"
+        }
+      ]
+    },
+    {
+      "id": "strong-currentcolor",
+      "always": true,
+      "note": "v0.8 rendered `strong { color: currentColor }` globally; v1 colors strong with --bulma-strong-color (composed from the light-theme text-strong constant) \u2014 restore v0.8 inheritance",
+      "selector": "strong",
+      "declarations": [
+        {
+          "literal": "color: currentColor;"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-text-color",
+      "always": true,
+      "note": "v0.8: input/textarea color variants changed border-color only; v1 also tints the text via --bulma-input-h/s, which is unreadable for themes with light input text on light backgrounds (e.g. solar). Restore v0.8: text keeps the theme's input color ($input-color when defined, else v0.8's $text-strong default).",
+      "selector": ".is-white.textarea,.is-white.input,.is-black.textarea,.is-black.input,.is-light.textarea,.is-light.input,.is-dark.textarea,.is-dark.input,.is-text.textarea,.is-text.input,.is-link.textarea,.is-link.input,.is-primary.textarea,.is-primary.input,.is-info.textarea,.is-info.input,.is-success.textarea,.is-success.input,.is-warning.textarea,.is-warning.input,.is-danger.textarea,.is-danger.input",
+      "declarations": [
+        {
+          "var": "$input-color",
+          "prop": "color",
+          "fallback": "var(--bulma-text-strong)"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-white",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-white .navbar-item, .navbar.is-white .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-white-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-black",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-black .navbar-item, .navbar.is-black .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-black-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-light",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-light .navbar-item, .navbar.is-light .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-light-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-dark",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-dark .navbar-item, .navbar.is-dark .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-dark-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-text",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-text .navbar-item, .navbar.is-text .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-text-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-link",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-link .navbar-item, .navbar.is-link .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-link-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-primary",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-primary .navbar-item, .navbar.is-primary .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-primary-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-info",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-info .navbar-item, .navbar.is-info .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-info-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-success",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-success .navbar-item, .navbar.is-success .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-success-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-warning",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-warning .navbar-item, .navbar.is-warning .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-warning-invert);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-item-color-danger",
+      "always": true,
+      "note": "v0.8: .navbar.is-X set item/link color to $color-invert on desktop; as a color property it also outranks theme compat rules setting literal is-active colors, which the custom-property form lost to",
+      "selector": ".navbar.is-danger .navbar-item, .navbar.is-danger .navbar-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-danger-invert);"
+        }
+      ]
+    },
+    {
+      "id": "menu-item-base",
+      "always": true,
+      "note": "v0.8 menu items: transparent bg, $text color (v1 composes bg from scheme-main-l and text from scheme hue)",
+      "selector": ".menu-list a",
+      "declarations": [
+        {
+          "literal": "background-color: transparent;"
+        },
+        {
+          "var": "$text",
+          "prop": "color",
+          "fallback": "var(--bulma-text)"
+        }
+      ]
+    },
+    {
+      "id": "menu-item-hover",
+      "always": true,
+      "note": "v0.8: hover bg $menu-item-hover-background-color (default $background), color $menu-item-hover-color (default $text-strong)",
+      "selector": ".menu-list a:hover",
+      "declarations": [
+        {
+          "var": "$menu-item-hover-background-color",
+          "prop": "background-color",
+          "fallback": "var(--bulma-background)"
+        },
+        {
+          "var": "$menu-item-hover-color",
+          "prop": "color",
+          "fallback": "var(--bulma-text-strong)"
+        }
+      ]
+    },
+    {
+      "id": "menu-item-active",
+      "always": true,
+      "note": "v0.8: is-active bg $menu-item-active-background-color (default $link), color $menu-item-active-color (default $link-invert). Placed after hover like v0.8 so active wins while hovered.",
+      "selector": ".menu-list a.is-active, .menu-list a.is-selected",
+      "declarations": [
+        {
+          "var": "$menu-item-active-background-color",
+          "prop": "background-color",
+          "fallback": "var(--bulma-link)"
+        },
+        {
+          "var": "$menu-item-active-color",
+          "prop": "color",
+          "fallback": "var(--bulma-link-invert)"
+        }
+      ]
+    },
+    {
+      "id": "dropdown-item-base",
+      "always": true,
+      "note": "v0.8 dropdown items had no background (v1 paints them with scheme-main-l \u2192 white tiles in dark themes)",
+      "selector": "a.dropdown-item, .dropdown-item, button.dropdown-item",
+      "declarations": [
+        {
+          "literal": "background-color: transparent;"
+        }
+      ]
+    },
+    {
+      "id": "dropdown-item-hover-bg",
+      "always": true,
+      "note": "v0.8: hover bg $dropdown-item-hover-background-color (default $background). Hover text color left to v1 (v0.8's $scheme-invert was unreadable in dark themes).",
+      "selector": "a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropdown-item:focus-visible, .dropdown-item:focus-visible, button.dropdown-item:focus-visible",
+      "declarations": [
+        {
+          "var": "$dropdown-item-hover-background-color",
+          "prop": "background-color",
+          "fallback": "var(--bulma-background)"
+        }
+      ]
+    },
+    {
+      "id": "dropdown-item-active",
+      "always": true,
+      "note": "v0.8: is-active bg $dropdown-item-active-background-color (default $link), color $dropdown-item-active-color (default $link-invert)",
+      "selector": ".dropdown-item.is-active, .dropdown-item.is-selected, button.dropdown-item.is-active, button.dropdown-item.is-selected, a.dropdown-item.is-active, a.dropdown-item.is-selected",
+      "declarations": [
+        {
+          "var": "$dropdown-item-active-background-color",
+          "prop": "background-color",
+          "fallback": "var(--bulma-link)"
+        },
+        {
+          "var": "$dropdown-item-active-color",
+          "prop": "color",
+          "fallback": "var(--bulma-link-invert)"
+        }
+      ]
+    },
+    {
+      "id": "modal-card-head-bg",
+      "always": true,
+      "unlessVar": "$modal-card-head-background-color",
+      "note": "v0.8: .modal-card-head bg = $modal-card-head-background-color, default $background; v1 defaults to scheme-main (white)",
+      "selector": ".modal-card-head",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-background);"
+        }
+      ]
+    },
+    {
+      "id": "modal-card-foot-bg",
+      "always": true,
+      "unlessVar": "$modal-card-foot-background-color",
+      "note": "v0.8: .modal-card-foot had no background; v1 defaults to scheme-main-bis",
+      "selector": ".modal-card-foot",
+      "declarations": [
+        {
+          "literal": "background-color: transparent;"
+        }
+      ]
+    },
+    {
+      "id": "progress-bar-track",
+      "always": true,
+      "unlessVar": "$progress-bar-background-color",
+      "note": "v0.8: track = $progress-bar-background-color, default $border-light (\u2248 v1 grey-lightest hsl(221,14%,93%)); v1 defaults to border-weak which reads as muddy gray in dark themes. Also fixes :indeterminate (its element background uses this var).",
+      "selector": ".progress",
+      "declarations": [
+        {
+          "literal": "--bulma-progress-bar-background-color: hsl(221, 14%, 93%);"
+        }
+      ]
+    },
+    {
+      "id": "navbar-dropdown-item-base",
+      "always": true,
+      "note": "v0.8: navbar-dropdown items were transparent over the dropdown background with $navbar-item-color text; v1 paints them with scheme-main-l (white tiles in dark themes). Double :not() form: :not(a,b) counts once, which lost to v1's (0,4,1) .navbar.is-transparent .navbar-dropdown a.navbar-item rule on desktop.",
+      "selector": ".navbar-dropdown .navbar-item:not(.is-active):not(.is-selected), .navbar-dropdown a.navbar-item:not(.is-active):not(.is-selected)",
+      "declarations": [
+        {
+          "literal": "background-color: transparent;"
+        },
+        {
+          "var": "$navbar-item-color",
+          "prop": "color",
+          "fallback": "var(--bulma-navbar-item-color)"
+        }
+      ]
+    },
+    {
+      "id": "navbar-variant-dropdown-bg",
+      "always": true,
+      "note": "v0.8: navbar-dropdown background = $navbar-dropdown-background-color on every variant; v1 re-tints it per variant (white in dark themes). Pin to the theme value (v0.8 default chain: $scheme-main).",
+      "selector": ".navbar.is-white .navbar-dropdown, .navbar.is-black .navbar-dropdown, .navbar.is-light .navbar-dropdown, .navbar.is-dark .navbar-dropdown, .navbar.is-text .navbar-dropdown, .navbar.is-link .navbar-dropdown, .navbar.is-primary .navbar-dropdown, .navbar.is-info .navbar-dropdown, .navbar.is-success .navbar-dropdown, .navbar.is-warning .navbar-dropdown, .navbar.is-danger .navbar-dropdown",
+      "declarations": [
+        {
+          "var": "$navbar-dropdown-background-color",
+          "prop": "background-color",
+          "fallback": "var(--bulma-scheme-main)"
+        }
+      ]
+    },
+    {
+      "id": "progress-base-fill-primary",
+      "always": true,
+      "unlessVar": "$progress-value-background-color",
+      "note": "Deliberate v0.8 deviation (maintainer request): the unmodified progress fill uses the theme's primary color instead of $text gray. Themes defining their own $progress-value-background-color keep theirs. Variant bars (is-primary etc.) are unaffected \u2014 their (0,2,0) rules outrank this.",
+      "selector": ".progress",
+      "declarations": [
+        {
+          "literal": "--bulma-progress-value-background-color: var(--bulma-primary);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-base",
+      "always": true,
+      "note": "Firefox bug/quirk: ::-moz-progress-bar does not see custom properties redeclared on the .progress element (only :root-level ones), so v1's var(--bulma-progress-value-background-color) resolves to the registered default there. Set the fill directly on the pseudo-element instead (inert in Chromium).",
+      "selector": ".progress::-moz-progress-bar",
+      "declarations": [
+        {
+          "var": "$progress-value-background-color",
+          "prop": "background-color",
+          "fallback": "var(--bulma-primary)"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-white",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-white::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-white);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-black",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-black::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-black);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-light",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-light::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-light);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-dark",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-dark::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-dark);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-text",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-text::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-text);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-link",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-link::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-link);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-primary",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-primary::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-primary);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-info",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-info::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-info);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-success",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-success::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-success);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-warning",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-warning::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-warning);"
+        }
+      ]
+    },
+    {
+      "id": "progress-moz-fill-danger",
+      "always": true,
+      "note": "Firefox: variant fills register on .progress.is-X (element level) which ::-moz-progress-bar ignores \u2014 set directly.",
+      "selector": ".progress.is-danger::-moz-progress-bar",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-danger);"
+        }
+      ]
+    },
+    {
+      "id": "progress-track-bg",
+      "always": true,
+      "note": "Firefox has no track pseudo-element \u2014 the element's own background paints the track (UA default #e6e6e6 otherwise). Element background is behind the webkit track pseudo-element elsewhere, so this is inert in Chromium.",
+      "selector": ".progress",
+      "declarations": [
+        {
+          "literal": "background-color: var(--bulma-progress-bar-background-color);"
+        }
+      ]
+    }
+  ],
+  "autoDefine": {
+    "$input-focus-box-shadow-color": {
+      "default": "bulma.bulmaRgba(bulma.$link, 0.25)"
+    },
+    "$input-focus-box-shadow-size": {
+      "default": "0 0 0 0.125em"
+    },
+    "$input-focus-border-color": {
+      "default": "bulma.$link"
+    },
+    "$button-background-color": {
+      "default": "bulma.$scheme-main"
+    },
+    "$dropdown-item-color": {
+      "default": "$text"
+    },
+    "$file-cta-background-color": {
+      "default": "bulma.$scheme-main-ter"
+    },
+    "$input-color": {
+      "default": "inherit"
+    },
+    "$link-hover": {
+      "default": "bulma.$grey-darker"
+    },
+    "$link-active": {
+      "default": "bulma.$grey-darker"
+    },
+    "$primary-invert": {
+      "default": "bulma.bulmaFindColorInvert($primary)"
+    },
+    "$navbar-dropdown-item-hover-background-color": {
+      "default": "$background"
+    }
+  },
+  "_autoDefine_notes": "Defaults verified against Bulma 0.8.1 sources. Expressions are evaluated with dart-sass at generation time (bulma.$x = Bulma v1 values, $x = theme value when defined) and appended to _variables.scss as locals.",
+  "bridges": [
+    {
+      "var": "$text-strong",
+      "cssvars": {
+        "--bulma-text-strong": "raw",
+        "--bulma-text-strong-l": "l"
+      },
+      "note": "v0.8: $text-strong was a theme-level color consumed directly (headings, strong, menu hovers...). v1 composes --bulma-text-strong from the light-theme text-strong-l constant (21%), which renders dark-on-dark for themes with custom text colors. Bridge: re-register the theme's resolved value + lightness."
+    },
+    {
+      "var": "$text-weak",
+      "cssvars": {
+        "--bulma-text-weak": "raw",
+        "--bulma-text-weak-l": "l"
+      },
+      "note": "Same class of bug for $text-light/$text-weak (v1 constant text-weak-l: 48% vs theme value)."
+    }
+  ],
+  "_bridges_notes": "Bridges re-register v1's composed color variables from the theme's own values. Applied when the theme defines the variable (under its old v0.8 name via rename, or its new name). Emitted into _cssvars.scss :root."
+}

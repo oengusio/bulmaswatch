@@ -26,7 +26,7 @@ $subtitle-color: $white-ter;
 $subtitle-strong-color: $white-ter;
 
 $text: $white;
-$text-light: lighten($text, 10);
+$text-weak: lighten($text, 10);
 $text-strong: darken($text, 5);
 
 $box-color: $text;
@@ -36,14 +36,14 @@ $box-shadow: none;
 $link-hover: $primary-light;
 $link-focus: $primary-light;
 $link-active: $primary-light;
-$link-hover-border: $grey-dark;
+/* bulmaswatch v1: dropped $link-hover-border — never existed in Bulma 0.8.1 — dead code */
 $link-active-border: $grey;
 
 $button-color: $text;
 $button-background-color: #111;
 $button-border-color: $grey-darker;
 $button-hover-color: $grey-lighter;
-$button-focus: $grey-light;
+/* bulmaswatch v1: dropped $button-focus — never existed in Bulma 0.8.1 (closest: $button-focus-color / $button-focus-border-color) */
 $button-active-color: $grey-light;
 
 $input-color: $grey-darker;
@@ -51,16 +51,16 @@ $input-icon-color: $grey;
 $input-icon-active-color: $input-color;
 
 $table-color: $text;
-$table-head: $grey-lighter;
+/* bulmaswatch v1: dropped $table-head — Bulma 0.8.1 uses $table-head-cell-color; this was dead code */
 $table-background-color: $grey-darker;
-$table-cell-border: 1px solid $grey-dark;
+$table-cell-border-color: $grey-dark;
 
 $table-row-hover-background-color: $grey-dark;
 $table-striped-row-even-background-color: $grey-dark;
 $table-striped-row-even-hover-background-color: lighten($grey-dark, 4);
 
 $pagination-border-color: $grey-darker;
-$pagination-disabled: $grey-light;
+$pagination-disabled-color: $grey-light;
 $pagination-disabled-background-color: $grey-dark;
 
 $dropdown-content-background-color: $background;

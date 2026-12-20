@@ -35,7 +35,7 @@ $subtitle-color: $grey-light;
 $subtitle-strong-color: $grey-light;
 
 $text: #aaa;
-$text-light: lighten($text, 10);
+$text-weak: lighten($text, 10);
 $text-strong: darken($text, 5);
 
 $box-shadow: none;
@@ -62,14 +62,14 @@ $input-icon-color: $grey;
 $input-icon-active-color: $input-color;
 $input-hover-color: $grey-light;
 $input-disabled-background-color: $grey-lighter;
-$input-disabled-border: $grey-lighter;
+$input-disabled-border-color: $grey-lighter;
 $input-arrow: $primary;
 $label-color: $text;
 
 $table-color: $text;
-$table-head: $grey-lighter;
+/* bulmaswatch v1: dropped $table-head — Bulma 0.8.1 uses $table-head-cell-color; this was dead code */
 $table-background-color: $grey-dark;
-$table-cell-border: 1px solid $grey;
+$table-cell-border-color: $grey;
 
 $table-row-hover-background-color: $grey-darker;
 $table-striped-row-even-background-color: $grey-darker;
@@ -107,3 +107,8 @@ $progress-bar-background-color: $grey-dark;
 $panel-heading-background-color: $grey-dark;
 
 $control-height: 2.5em;
+
+
+/* auto-defined by scripts/generate.mjs — $primary-invert was a Bulma 0.8 global
+   referenced by this theme's overrides; value = resolved 0.8.1 default ("bulma.bulmaFindColorInvert($primary)") */
+$primary-invert: #fff;

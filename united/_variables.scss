@@ -38,3 +38,8 @@ $navbar-dropdown-arrow: $navbar-item-color;
 $bulmaswatch-import-font: true !default;
 
 $control-height: 2.572em;
+
+
+/* auto-defined by scripts/generate.mjs — $navbar-dropdown-item-hover-background-color was a Bulma 0.8 global
+   referenced by this theme's overrides; value = resolved 0.8.1 default ("$background") */
+$navbar-dropdown-item-hover-background-color: hsl(221, 14%, 96%);

@@ -1,5 +1,10 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap");
 }
 
@@ -8,9 +13,12 @@
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -22,7 +30,7 @@
 }
 
 .navbar {
-  border-radius: $radius;
+  border-radius: bulma.$radius;
 
   .navbar-item,
   .navbar-link {
@@ -31,36 +39,39 @@
     text-transform: uppercase;
 
     &.is-active {
-      background-color: darken($grey-dark, 5);
+      background-color: darken(vars.$grey-dark, 5);
 
-      @include until($navbar-breakpoint) {
-        background-color: rgba($grey-dark, 0.25);
+      @include mx.until(bulma.$navbar-breakpoint) {
+        background-color: rgba(vars.$grey-dark, 0.25);
       }
     }
   }
 
-    @include from($navbar-breakpoint) {
+    @include mx.from(bulma.$navbar-breakpoint) {
     .navbar-dropdown .navbar-item {
-      color: $text;
+      color: bulma.$text;
     }
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
       background-color: inherit;
     }
   }
 
   &:not([class*="is-"]) .navbar-burger span {
-    background-color: $white-ter;
+    background-color: vars.$white-ter;
   }
 
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
-      @include until($navbar-breakpoint) {
+      @include mx.until(bulma.$navbar-breakpoint) {
         .navbar-item,
         .navbar-link {
           color: rgba($color-invert, 0.7);
@@ -80,11 +91,14 @@
 .hero {
   // Colors
   .navbar {
-    background-color: $grey-dark;
+    background-color: vars.$grey-dark;
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       .navbar {
@@ -97,6 +111,6 @@
 .pagination-link,
 .pagination-next,
 .pagination-previous {
-  color: $primary;
-  background-color: $pagination-background-color;
+  color: vars.$primary;
+  background-color: vars.$pagination-background-color;
 }

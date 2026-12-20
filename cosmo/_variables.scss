@@ -35,7 +35,7 @@ $link-focus: $primary-dark;
 $link-active: $primary-dark;
 
 $button-hover-color: $grey-darker;
-$button-focus: $black-ter;
+/* bulmaswatch v1: dropped $button-focus — never existed in Bulma 0.8.1 (closest: $button-focus-color / $button-focus-border-color) */
 $button-active-color: $black-ter;
 
 $bulmaswatch-import-font: true !default;

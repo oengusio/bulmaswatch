@@ -1,7 +1,12 @@
 // Overrides
 
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
 .hero {
-  background-color: $black-ter;
+  background-color: bulma.$black-ter;
 }
 
 .delete {
@@ -13,13 +18,16 @@
 }
 
 .label {
-  color: $grey-lighter;
+  color: vars.$grey-lighter;
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -31,17 +39,17 @@
 }
 
 .card {
-  $card-border-color: lighten($grey-darker, 5);
+  $card-border-color: lighten(vars.$grey-darker, 5);
   box-shadow: none;
-  background-color: $grey-darker;
+  background-color: vars.$grey-darker;
 
   .card-header {
     box-shadow: none;
-    background-color: rgba($black-bis, 0.2);
+    background-color: rgba(bulma.$black-bis, 0.2);
   }
 
   .card-footer {
-    background-color: rgba($black-bis, 0.2);
+    background-color: rgba(bulma.$black-bis, 0.2);
   }
 
   .card-footer,
@@ -51,32 +59,32 @@
 }
 
 .message-header {
-  background-color: $black-ter;
-  color: $white;
+  background-color: bulma.$black-ter;
+  color: vars.$white;
 }
 
 .message-body {
-  border-color: $black-ter;
+  border-color: bulma.$black-ter;
 }
 
 .modal-card-body {
-  background-color: $black-ter;
+  background-color: bulma.$black-ter;
 }
 
 .modal-card-foot,
 .modal-card-head {
-  border-color: $black-ter;
+  border-color: bulma.$black-ter;
 }
 
 .navbar {
-  border: 1px solid $grey-darker;
+  border: 1px solid vars.$grey-darker;
   .navbar-dropdown {
-    border: 1px solid $grey-darker;
+    border: 1px solid vars.$grey-darker;
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
-      background-color: $navbar-background-color;
+      background-color: vars.$navbar-background-color;
     }
   }
 }

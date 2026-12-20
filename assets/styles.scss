@@ -1,5 +1,6 @@
-@import "../materia/bulmaswatch";
-@import "highlight";
+@use "../materia/bulmaswatch";
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "highlight";
 
 pre code,
 .highlight {
@@ -17,7 +18,7 @@ nav.main-nav {
   }
   > * > * > .navbar-item {
     margin: 0.75rem 0.25rem;
-    border-radius: $radius;
+    border-radius: var(--bulma-radius);
   }
 }
 
@@ -27,13 +28,13 @@ nav.main-nav {
     box-shadow: none !important;
     .navbar-item,
     .navbar-link {
-      color: $navbar-item-color !important;
+      color: var(--bulma-navbar-item-color) !important;
       &.is-active,
       &:hover {
-        background-color: rgba($black, 0.05) !important;
+        background-color: rgba(bulma.$black, 0.05) !important;
       }
       &::after {
-        border-color: $navbar-item-color !important;
+        border-color: var(--bulma-navbar-item-color) !important;
       }
     }
   }
@@ -67,8 +68,8 @@ nav.main-nav {
     top: 0;
     height: 100%;
     width: 100%;
-    border-top-left-radius: $radius-large;
-    border-top-right-radius: $radius-large;
+    border-top-left-radius: var(--bulma-radius-large);
+    border-top-right-radius: var(--bulma-radius-large);
   }
   .section.themes {
     padding-top: 5rem;
@@ -76,8 +77,8 @@ nav.main-nav {
     .box {
       background-color: #fafafa;
       padding: 0 0 1rem;
-      border-top-left-radius: $radius-large;
-      border-top-right-radius: $radius-large;
+      border-top-left-radius: var(--bulma-radius-large);
+      border-top-right-radius: var(--bulma-radius-large);
       .block {
         margin: 1rem 0;
       }

@@ -28,13 +28,13 @@ $title-weight: 500;
 $subtitle-weight: 400;
 $subtitle-color: darken($grey, 20);
 
-$border-width: 2px;
+$control-border-width: 2px;
 
 $body-size: 15px;
 $footer-background-color: $white-ter;
 
 $text: $primary;
-$text-light: lighten($primary, 10);
+$text-weak: lighten($primary, 10);
 $text-strong: darken($primary, 5);
 
 $box-color: $text;
@@ -48,7 +48,7 @@ $link-active: darken($link, 10);
 
 $button-color: $primary;
 $button-hover-color: darken($primary, 5); // primary-dark
-$button-focus: darken($primary, 5); // primary-dark
+/* bulmaswatch v1: dropped $button-focus — never existed in Bulma 0.8.1 (closest: $button-focus-color / $button-focus-border-color) */ // primary-dark
 $button-active-color: darken($primary, 5); // primary-dark
 
 $navbar-height: 4rem;

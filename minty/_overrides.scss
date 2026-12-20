@@ -1,5 +1,10 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Montserrat&display=swap");
 }
 
@@ -13,23 +18,26 @@ h4,
 h5,
 h6 {
   font-weight: 700;
-  font-family: $family-heading;
+  font-family: vars.$family-heading;
 }
 
 .button {
   transition: all 200ms ease;
   font-weight: 500;
-  font-family: $family-heading;
+  font-family: vars.$family-heading;
 
   &.is-active,
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: 0 0 0 2px rgba($button-focus-border-color, 0.25);
+    box-shadow: 0 0 0 2px rgba(bulma.$button-focus-border-color, 0.25);
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       &.is-active,
@@ -50,9 +58,12 @@ h6 {
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -65,19 +76,19 @@ h6 {
 
 .card {
   box-shadow: none;
-  border: 1px solid $grey-lighter;
-  border-radius: $radius;
+  border: 1px solid vars.$grey-lighter;
+  border-radius: vars.$radius;
 
   .card-image {
     img {
-      border-radius: $radius $radius 0 0;
+      border-radius: vars.$radius vars.$radius 0 0;
     }
   }
 
   .card-header {
     box-shadow: none;
-    border-bottom: 1px solid $grey-lighter;
-    border-radius: $radius $radius 0 0;
+    border-bottom: 1px solid vars.$grey-lighter;
+    border-radius: vars.$radius vars.$radius 0 0;
   }
 }
 
@@ -85,24 +96,24 @@ h6 {
 .menu-label,
 .message-header,
 .panel-heading {
-  font-family: $family-heading;
+  font-family: vars.$family-heading;
   font-weight: normal;
 }
 
 .menu-list a {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 }
 
 .navbar {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 
   .navbar-item,
   .navbar-link {
-    font-family: $family-heading;
+    font-family: vars.$family-heading;
     transition: all 300ms;
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
       background-color: inherit;
       border-radius: inherit;
@@ -110,8 +121,8 @@ h6 {
   }
 
   .navbar-dropdown .navbar-item {
-      @include from($navbar-breakpoint) {
-      color: $text;
+      @include mx.from(bulma.$navbar-breakpoint) {
+      color: vars.$text;
     }
   }
 
@@ -119,10 +130,10 @@ h6 {
     background-color: transparent;
     .navbar-item,
     .navbar-link {
-      color: rgba($text, 0.75);
+      color: rgba(vars.$text, 0.75);
 
       &.is-active {
-        color: $text;
+        color: vars.$text;
       }
 
       &:after {
@@ -131,9 +142,12 @@ h6 {
     }
   }
 
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       .navbar-start,
@@ -147,7 +161,7 @@ h6 {
           }
         }
       }
-      @include until($navbar-breakpoint) {
+      @include mx.until(bulma.$navbar-breakpoint) {
         .navbar-item,
         .navbar-link {
           color: rgba($color-invert, 0.75);
@@ -164,11 +178,14 @@ h6 {
 .hero {
   // Colors
   .navbar {
-    background-color: $primary;
+    background-color: bulma.$primary;
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       .navbar {
@@ -179,5 +196,5 @@ h6 {
 }
 
 .panel-block.is-active {
-  color: $primary;
+  color: bulma.$primary;
 }

@@ -1,4 +1,47 @@
-/*! bulmaswatch v0.8.1 | MIT License */
-@import "variables";
-@import "bulma";
-@import "overrides";
+/*! bulmaswatch v1.0.0 | MIT License */
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" with (
+  $grey-darker: vars.$grey-darker,
+  $grey-dark: vars.$grey-dark,
+  $grey: vars.$grey,
+  $grey-light: vars.$grey-light,
+  $grey-lighter: vars.$grey-lighter,
+  $primary: vars.$primary,
+  $link: vars.$link,
+  $white: vars.$white,
+  $white-ter: vars.$white-ter,
+  $body-background-color: vars.$body-background-color,
+  $background: vars.$background,
+  $footer-background-color: vars.$footer-background-color,
+  $border: vars.$border,
+  $title-color: vars.$title-color,
+  $subtitle-color: vars.$subtitle-color,
+  $subtitle-strong-color: vars.$subtitle-strong-color,
+  $text: vars.$text,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
+  $box-color: vars.$box-color,
+  $box-background-color: vars.$box-background-color,
+  $box-shadow: vars.$box-shadow,
+  $button-border-color: vars.$button-border-color,
+  $button-active-color: vars.$button-active-color,
+  $input-icon-color: vars.$input-icon-color,
+  $table-color: vars.$table-color,
+  $table-background-color: vars.$table-background-color,
+  $table-cell-border-color: vars.$table-cell-border-color,
+  $table-row-hover-background-color: vars.$table-row-hover-background-color,
+  $table-striped-row-even-background-color: vars.$table-striped-row-even-background-color,
+  $table-striped-row-even-hover-background-color: vars.$table-striped-row-even-hover-background-color,
+  $pagination-disabled-color: vars.$pagination-disabled-color,
+  $pagination-disabled-background-color: vars.$pagination-disabled-background-color,
+  $dropdown-content-background-color: vars.$dropdown-content-background-color,
+  $navbar-background-color: vars.$navbar-background-color,
+  $navbar-item-color: vars.$navbar-item-color,
+  $navbar-dropdown-background-color: vars.$navbar-dropdown-background-color,
+  $navbar-dropdown-arrow: vars.$navbar-dropdown-arrow,
+  $tabs-boxed-link-active-background-color: vars.$tabs-boxed-link-active-background-color,
+  $progress-bar-background-color: vars.$progress-bar-background-color,
+);
+@use "overrides";
+@use "cssvars";
+@use "compat";

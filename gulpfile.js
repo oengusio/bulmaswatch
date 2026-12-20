@@ -1,11 +1,4 @@
 import gulp from 'gulp'
-import nodeSass from 'node-sass'
-import gulpSass from 'gulp-sass';
-const sass = gulpSass(nodeSass);
-import sourcemaps from 'gulp-sourcemaps'
-import autoprefixer from 'gulp-autoprefixer'
-import csso from 'gulp-csso'
-import rename from 'gulp-rename'
 import browserSyncSrc from 'browser-sync'
 const browserSync = browserSyncSrc.create()
 import cp from 'child_process'
@@ -13,12 +6,12 @@ import {deleteSync, deleteAsync} from 'del';
 import data from 'gulp-data'
 import pluck from 'gulp-pluck'
 import frontMatter from 'gulp-front-matter'
+import {buildThemes, watchThemes} from './scripts/build.mjs'
 
-import pkg from './package.json'  assert { type: "json" }
+import pkg from './package.json' with { type: "json" }
 const VERSION = pkg.version;
 const HOME = pkg.homepage;
 const CDN = 'https://unpkg.com/bulmaswatch';
-var changedTheme = '';
 
 gulp.task('clean', async function() {
     await deleteAsync(['*/*.css', '*/*.css.map']);
@@ -37,24 +30,14 @@ gulp.task('jekyll-rebuild', gulp.series('jekyll-build', function() {
     browserSync.reload();
 }));
 
+// Theme compilation lives in scripts/build.mjs (dart-sass). In dev we watch
+// the theme sources; each rebuild writes <theme>/bulmaswatch.min.css and then
+// triggers a Jekyll rebuild so the preview site picks it up.
 gulp.task('sass:dev', function() {
-    console.log('Building', changedTheme);
-    return gulp.src(changedTheme ? `${changedTheme}/*.scss` : '*/*.scss')
-        .pipe(sourcemaps.init())
-        .pipe(sass({
-            includePaths: 'node_modules/bulma'
-        }).on('error', sass.logError))
-        .pipe(rename({
-            suffix: '.min'
-        }))
-        .pipe(sourcemaps.write('./'))
-        .pipe(gulp.dest(changedTheme ? `_site/${changedTheme}` : '_site/'))
-        .pipe(browserSync.reload({
-            stream: true
-        }))
-        .pipe(gulp.dest(changedTheme ? `_site/${changedTheme}` : '.'));
+    watchThemes({
+        onChange: () => { gulp.series('jekyll-rebuild')(); }
+    });
 });
-
 
 gulp.task('serve', gulp.parallel('sass:dev', 'jekyll-build', function() {
     browserSync.init({
@@ -68,28 +51,13 @@ gulp.task('serve', gulp.parallel('sass:dev', 'jekyll-build', function() {
         reloadDelay: 500
     });
 
-    gulp.watch(['*/*.scss', '!_site/**'], gulp.series('sass:dev')).on('change', function(event) {
-        console.log('SCSS: File ' + event.path + ' was ' + event.type + ', running tasks...');
-        changedTheme = event.path.split('/')[event.path.split('/').length - 2]
-    });
     gulp.watch(['**/*.{html,md}', '!_site/**'], gulp.series('jekyll-rebuild')).on('change', function(event) {
         console.log('HTML: File ' + event.path + ' was ' + event.type + ', running tasks...');
     });
 }));
 
 gulp.task('sass', gulp.series('clean', function compile() {
-    return gulp.src('*/*.scss')
-        .pipe(sourcemaps.init())
-        .pipe(sass({
-            includePaths: 'node_modules/bulma'
-        }).on('error', sass.logError))
-        .pipe(rename({
-            suffix: '.min'
-        }))
-        .pipe(autoprefixer())
-        .pipe(csso())
-        .pipe(sourcemaps.write('.'))
-        .pipe(gulp.dest('.'));
+    return buildThemes();
 }));
 
 gulp.task('api', function() {
@@ -115,7 +83,7 @@ gulp.task('api', function() {
         .pipe(pluck('meta', 'themes.json'))
         .pipe(data(function(file) {
             API.themes = file.meta;
-            file.contents = new Buffer(JSON.stringify(API));
+            file.contents = Buffer.from(JSON.stringify(API));
         }))
         .pipe(gulp.dest('api'));
 });

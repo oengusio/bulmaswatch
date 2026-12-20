@@ -1,17 +1,22 @@
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Varela+Round&display=swap");
 }
 
 .card-header {
-  border-bottom: solid 1px $primary;
+  border-bottom: solid 1px vars.$primary;
 }
 
 .card {
-  border: solid 1px $primary;
+  border: solid 1px vars.$primary;
 }
 
 .progress::-webkit-progress-bar {
-  background: $grey-lighter !important;
+  background: vars.$grey-lighter !important;
 }
 
 .button,
@@ -26,22 +31,22 @@
 .message-header,
 .tabs,
 .title {
-  font-family: $font-heading;
+  font-family: vars.$font-heading;
   text-transform: uppercase;
 }
 
 .subtitle,
 .tag,
 th {
-  font-family: $font-heading;
+  font-family: vars.$font-heading;
 }
 
 .box {
-  border: solid 1px $primary;
+  border: solid 1px vars.$primary;
 }
 
 .delete {
-  $c: rgba($grey-light, 0.6);
+  $c: rgba(vars.$grey-light, 0.6);
   background-color: $c;
 
   &:hover {
@@ -50,18 +55,21 @@ th {
 
   &::after,
   &::before {
-    background-color: $black;
+    background-color: vars.$black;
   }
 }
 
 .button {
   border-radius: 4px;
   padding-top: calc(0.375em + 1px);
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
     $color-lightning: max((100% - lightness($color)) - 40%, 0%);
-    $color-luminance: colorLuminance($color);
+    $color-luminance: fn.bulmaColorLuminance($color);
     $darken-percentage: $color-luminance * 70%;
     $desaturate-percentage: $color-luminance * 30%;
     $glow: 0 0 7px 1px $color;
@@ -109,15 +117,18 @@ input[type="submit"].button {
 }
 
 .message {
-  background-color: $background;
-  border-radius: $radius;
-  font-size: $size-normal;
+  background-color: bulma.$background;
+  border-radius: bulma.$radius;
+  font-size: bulma.$size-normal;
   // Colors
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
     $color-lightning: max((100% - lightness($color)) - 3%, 0%);
-    $color-luminance: colorLuminance($color);
+    $color-luminance: fn.bulmaColorLuminance($color);
     $darken-percentage: $color-luminance * 70%;
     $desaturate-percentage: $color-luminance * 30%;
 
@@ -141,16 +152,19 @@ input[type="submit"].button {
 }
 
 .message.is-dark {
-  background: $white;
+  background: vars.$white;
 }
 
 .input:focus,
 .select > *:focus,
 .textarea:focus {
-  box-shadow: 0 0 7px 1px $primary;
-  @each $name, $pair in $colors {
+  box-shadow: 0 0 7px 1px vars.$primary;
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       box-shadow: 0 0 7px 0 $color;

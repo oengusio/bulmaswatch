@@ -1,10 +1,15 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Lato:400,700,400italic&display=swap");
 }
 
 hr {
-  height: $border-width;
+  height: vars.$control-border-width;
 }
 
 h6 {
@@ -13,7 +18,7 @@ h6 {
 }
 
 .hero {
-  background-color: $grey-dark;
+  background-color: vars.$grey-dark;
 }
 
 a {
@@ -22,18 +27,25 @@ a {
 
 .button {
   transition: all 200ms ease;
-  border-width: $border-width;
-  color: $white;
+  border-width: vars.$control-border-width;
+  // v0.8 rendered white button text (a raw `.button { color: $white }` beat the
+  // $button-color variable). In v1 the text color is composed from component
+  // variables, so a raw `color:` here would also clobber is-* variants — set
+  // the lightness channel instead.
+  --bulma-button-color-l: 100%;
 
   &.is-active,
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: 0 0 0 2px rgba($button-focus-border-color, 0.5);
+    box-shadow: 0 0 0 2px rgba(vars.$link-focus-border, 0.5);
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       &.is-hovered,
@@ -53,14 +65,14 @@ a {
 }
 
 .label {
-  color: $grey-lighter;
+  color: vars.$grey-lighter;
 }
 
 .input,
 .textarea {
   transition: all 200ms ease;
   box-shadow: none;
-  border-width: $border-width;
+  border-width: vars.$control-border-width;
   padding-left: 1em;
   padding-right: 1em;
 }
@@ -68,7 +80,7 @@ a {
 .select {
   &:after,
   select {
-    border-width: $border-width;
+    border-width: vars.$control-border-width;
   }
 }
 
@@ -77,49 +89,52 @@ a {
     .button,
     .input,
     .select {
-      margin-right: -$border-width;
+      margin-right: - vars.$control-border-width;
     }
   }
 }
 
 .notification {
-  background-color: $grey-dark;
+  background-color: vars.$grey-dark;
 }
 
 .card {
-  $card-border-color: lighten($grey-darker, 5);
+  $card-border-color: lighten(vars.$grey-darker, 5);
   box-shadow: none;
-  border: $border-width solid $card-border-color;
-  background-color: $grey-darker;
-  border-radius: $radius;
+  border: vars.$control-border-width solid $card-border-color;
+  background-color: vars.$grey-darker;
+  border-radius: vars.$radius;
 
   .card-image {
     img {
-      border-radius: $radius $radius 0 0;
+      border-radius: vars.$radius vars.$radius 0 0;
     }
   }
 
   .card-header {
     box-shadow: none;
-    background-color: rgba($black-bis, 0.2);
-    border-radius: $radius $radius 0 0;
+    background-color: rgba(bulma.$black-bis, 0.2);
+    border-radius: vars.$radius vars.$radius 0 0;
   }
 
   .card-footer {
-    background-color: rgba($black-bis, 0.2);
+    background-color: rgba(bulma.$black-bis, 0.2);
   }
 
   .card-footer,
   .card-footer-item {
-    border-width: $border-width;
+    border-width: vars.$control-border-width;
     border-color: $card-border-color;
   }
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -131,7 +146,7 @@ a {
 }
 
 .tag {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 }
 
 .menu-list {
@@ -141,27 +156,27 @@ a {
 }
 
 .modal-card-body {
-  background-color: $grey-darker;
+  background-color: vars.$grey-darker;
 }
 
 .modal-card-foot,
 .modal-card-head {
-  border-color: $grey-dark;
+  border-color: vars.$grey-dark;
 }
 
 .message-header {
-  font-weight: $weight-bold;
-  background-color: $grey-dark;
-  color: $white;
+  font-weight: bulma.$weight-bold;
+  background-color: vars.$grey-dark;
+  color: bulma.$white;
 }
 
 .message-body {
-  border-width: $border-width;
-  border-color: $grey-dark;
+  border-width: vars.$control-border-width;
+  border-color: vars.$grey-dark;
 }
 
 .navbar {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 
   &.is-transparent {
     background: none;
@@ -170,15 +185,15 @@ a {
   &.is-primary {
     .navbar-dropdown {
       a.navbar-item.is-active {
-        background-color: $link;
+        background-color: vars.$link;
       }
     }
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
-      background-color: $navbar-background-color;
-      border-radius: 0 0 $radius $radius;
+      background-color: vars.$navbar-background-color;
+      border-radius: 0 0 vars.$radius vars.$radius;
     }
   }
 }
@@ -191,96 +206,103 @@ body > .navbar {
 .pagination-link,
 .pagination-next,
 .pagination-previous {
-  border-width: $border-width;
+  border-width: vars.$control-border-width;
 }
 
 .panel-block,
 .panel-heading,
 .panel-tabs {
-  border-width: $border-width;
+  border-width: vars.$control-border-width;
 
   &:first-child {
-    border-top-width: $border-width;
+    border-top-width: vars.$control-border-width;
   }
 }
 
 .panel-heading {
-  font-weight: $weight-bold;
+  font-weight: bulma.$weight-bold;
 }
 
 .panel-tabs {
   a {
-    border-width: $border-width;
-    margin-bottom: -$border-width;
+    border-width: vars.$control-border-width;
+    margin-bottom: - vars.$control-border-width;
 
     &.is-active {
-      border-bottom-color: $link-active;
+      border-bottom-color: vars.$link-active;
     }
   }
 }
 
 .panel-block {
   &:hover {
-    color: $link-hover;
+    color: vars.$link-hover;
 
     .panel-icon {
-      color: $link-hover;
+      color: vars.$link-hover;
     }
   }
 
   &.is-active {
     .panel-icon {
-      color: $link-active;
+      color: vars.$link-active;
     }
   }
 }
 
 .tabs {
   a {
-    border-bottom-width: $border-width;
-    margin-bottom: -$border-width;
+    border-bottom-width: vars.$control-border-width;
+    margin-bottom: - vars.$control-border-width;
   }
 
   ul {
-    border-bottom-width: $border-width;
+    border-bottom-width: vars.$control-border-width;
   }
 
   &.is-boxed {
     a {
-      border-width: $border-width;
+      border-width: vars.$control-border-width;
     }
 
     li.is-active a {
-      background-color: darken($grey-darker, 4);
+      background-color: darken(vars.$grey-darker, 4);
     }
   }
 
   &.is-toggle {
     li a {
-      border-width: $border-width;
+      border-width: vars.$control-border-width;
       margin-bottom: 0;
     }
 
     li + li {
-      margin-left: -$border-width;
+      margin-left: - vars.$control-border-width;
     }
   }
 }
 
 .hero {
   // Colors
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       .navbar {
         .navbar-dropdown {
           .navbar-item:hover {
-            background-color: $navbar-dropdown-item-hover-background-color;
+            background-color: vars.$navbar-dropdown-item-hover-background-color;
           }
         }
       }
     }
   }
 }
+
+// Bulma v1 note: the v0.8 navbar/dropdown/pagination/panel behaviors that came
+// from removed variables are regenerated into _compat.scss by
+// scripts/generate.mjs (see scripts/variable-map.json → compatRules).

@@ -31,7 +31,7 @@ $title-weight: 500;
 $subtitle-weight: 400;
 $subtitle-color: $grey-dark;
 
-$border-width: 2px;
+$control-border-width: 2px;
 $border: $grey;
 
 $body-background-color: darken($grey-darker, 4);
@@ -47,7 +47,7 @@ $subtitle-color: $grey-light;
 $subtitle-strong-color: $grey-light;
 
 $text: #fff;
-$text-light: lighten($text, 10);
+$text-weak: lighten($text, 10);
 $text-strong: darken($text, 5);
 
 $box-color: $text;
@@ -60,9 +60,13 @@ $link-focus: darken($link, 5);
 $link-active: darken($link, 5);
 $link-focus-border: $grey-light;
 
-$button-color: $primary;
+/* bulmaswatch v1: $button-color was dead in v0.8 — a raw `.button { color: $white }`
+   override always won. The v1 port recreates that rendering with
+   `--bulma-button-color-l: 100%` in _overrides.scss, so the definition is removed
+   to keep the generated button-default-color compat rule from firing. */
+/* $button-color: $primary; */
 $button-hover-color: darken($text, 5); // text-dark
-$button-focus: darken($text, 5); // text-dark
+/* bulmaswatch v1: dropped $button-focus — never existed in Bulma 0.8.1 (closest: $button-focus-color / $button-focus-border-color) */ // text-dark
 $button-active-color: darken($text, 5); // text-dark
 $button-disabled-background-color: $grey-light;
 
@@ -73,12 +77,12 @@ $input-icon-color: $grey;
 $input-icon-active-color: $input-color;
 $input-hover-color: $grey-light;
 $input-disabled-background-color: $grey-light;
-$input-disabled-border: $grey-lighter;
+$input-disabled-border-color: $grey-lighter;
 
 $table-color: $text;
-$table-head: $grey-lighter;
+/* bulmaswatch v1: dropped $table-head — Bulma 0.8.1 uses $table-head-cell-color; this was dead code */
 $table-background-color: $grey-dark;
-$table-cell-border: 1px solid $grey;
+$table-cell-border-color: $grey;
 
 $table-row-hover-background-color: $grey-darker;
 $table-striped-row-even-background-color: $grey-darker;

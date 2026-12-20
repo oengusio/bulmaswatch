@@ -1,20 +1,28 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Muli:400,700&display=swap");
 }
 
 .content blockquote {
-  border-color: $primary;
+  border-color: vars.$primary;
 }
 
 .button {
   &.is-active,
   &:active {
-    box-shadow: inset 1px 1px 4px rgba($grey-darker, 0.3);
+    box-shadow: inset 1px 1px 4px rgba(bulma.$grey-darker, 0.3);
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       &.is-hovered,
@@ -24,7 +32,7 @@
 
       &.is-active,
       &:active {
-        box-shadow: inset 1px 0 3px rgba($grey-darker, 0.3);
+        box-shadow: inset 1px 0 3px rgba(bulma.$grey-darker, 0.3);
         background-color: darken($color, 10);
       }
     }
@@ -32,9 +40,12 @@
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {
@@ -46,28 +57,28 @@
 }
 
 .progress {
-  height: $size-small;
+  height: bulma.$size-small;
 }
 
 .progress,
 .tag {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 }
 
 .navbar {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 
   .navbar-dropdown .navbar-item {
-      @include from($navbar-breakpoint) {
-      color: $text;
+      @include mx.from(bulma.$navbar-breakpoint) {
+      color: bulma.$text;
 
       &.is-active {
-        background-color: $navbar-dropdown-item-hover-background-color;
+        background-color: vars.$navbar-dropdown-item-hover-background-color;
       }
     }
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
       background-color: inherit;
     }
@@ -75,16 +86,19 @@
 
   .navbar-burger {
     span {
-      background-color: $white;
+      background-color: bulma.$white;
     }
   }
 
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
-      @include until($navbar-breakpoint) {
+      @include mx.until(bulma.$navbar-breakpoint) {
         .navbar-item,
         .navbar-link {
           color: $color-invert;
@@ -103,11 +117,14 @@
 .hero {
   // Colors
   .navbar {
-    background-color: $primary;
+    background-color: vars.$primary;
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       .navbar {
@@ -119,13 +136,13 @@
 
 .menu {
   padding: 1em;
-  background-color: lighten($primary, 50);
+  background-color: lighten(vars.$primary, 50);
 
   .menu-list a:not(.is-active) {
     transition: all 300ms;
 
     &:hover {
-      background-color: lighten($primary, 40);
+      background-color: lighten(vars.$primary, 40);
     }
   }
 }

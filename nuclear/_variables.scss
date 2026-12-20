@@ -42,7 +42,7 @@ $red: #f90000;
 $primary: $yellow;
 $warning: $orange;
 $border: $primary;
-$border-hover: $primary;
+/* bulmaswatch v1: dropped $border-hover — never existed in Bulma 0.8.1 — dead code */
 
 $body-background-color: $white;
 
@@ -52,4 +52,4 @@ $font-heading: "Varela Round", BlinkMacSystemFont, -apple-system, "Segoe UI",
 
 $bulmaswatch-import-font: true !default;
 
-$box-background: $white-bis;
+$box-background-color: $white-bis;

@@ -1,4 +1,16 @@
-/*! bulmaswatch v0.8.1 | MIT License */
-@import "variables";
-@import "bulma";
-@import "overrides";
+/*! bulmaswatch v1.0.0 | MIT License */
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" with (
+  $orange: vars.$orange,
+  $green: vars.$green,
+  $blue: vars.$blue,
+  $red: vars.$red,
+  $primary: vars.$primary,
+  $family-sans-serif: vars.$family-sans-serif,
+  $dropdown-content-shadow: vars.$dropdown-content-shadow,
+  $navbar-dropdown-boxed-shadow: vars.$navbar-dropdown-boxed-shadow,
+  $box-shadow: vars.$box-shadow,
+  $control-height: vars.$control-height,
+);
+@use "overrides";
+@use "compat";

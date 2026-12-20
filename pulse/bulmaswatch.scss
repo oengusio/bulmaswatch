@@ -1,4 +1,33 @@
-/*! bulmaswatch v0.8.1 | MIT License */
-@import "variables";
-@import "bulma";
-@import "overrides";
+/*! bulmaswatch v1.0.0 | MIT License */
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" with (
+  $orange: vars.$orange,
+  $yellow: vars.$yellow,
+  $green: vars.$green,
+  $turquoise: vars.$turquoise,
+  $blue: vars.$blue,
+  $purple: vars.$purple,
+  $red: vars.$red,
+  $primary: vars.$primary,
+  $warning: vars.$warning,
+  $background: vars.$background,
+  $family-sans-serif: vars.$family-sans-serif,
+  $body-size: vars.$body-size,
+  $subtitle-color: vars.$subtitle-color,
+  $radius: vars.$radius,
+  $radius-small: vars.$radius-small,
+  $radius-large: vars.$radius-large,
+  $link: vars.$link,
+  $button-focus-border-color: vars.$button-focus-border-color,
+  $button-focus-box-shadow-size: vars.$button-focus-box-shadow-size,
+  $button-focus-box-shadow-color: vars.$button-focus-box-shadow-color,
+  $button-active-color: vars.$button-active-color,
+  $button-active-border-color: vars.$button-active-border-color,
+  $navbar-background-color: vars.$navbar-background-color,
+  $navbar-item-color: vars.$navbar-item-color,
+  $navbar-dropdown-arrow: vars.$navbar-dropdown-arrow,
+  $control-height: vars.$control-height,
+);
+@use "overrides";
+@use "cssvars";
+@use "compat";

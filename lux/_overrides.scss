@@ -1,5 +1,10 @@
 // Overrides
-@if $bulmaswatch-import-font {
+@use "variables" as vars;
+@use "bulma/versions/bulma-no-dark-mode" as bulma;
+@use "bulma/sass/utilities/functions" as fn;
+@use "bulma/sass/utilities/mixins" as mx;
+
+@if vars.$bulmaswatch-import-font {
   @import url("https://fonts.googleapis.com/css?family=Nunito+Sans&display=swap");
 }
 
@@ -27,11 +32,14 @@ h6 {
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: 0 0 0 2px rgba($button-focus-border-color, 0.25);
+    box-shadow: 0 0 0 2px rgba(bulma.$button-focus-border-color, 0.25);
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       &.is-active,
@@ -53,14 +61,14 @@ h6 {
 
 .progress,
 .tag {
-  border-radius: $radius;
+  border-radius: vars.$radius;
 }
 
 .card {
-  box-shadow: 0 0 0 1px $grey-lighter;
+  box-shadow: 0 0 0 1px vars.$grey-lighter;
 
   .card-header {
-    box-shadow: 0 1px 0 0 $grey-lighter;
+    box-shadow: 0 1px 0 0 vars.$grey-lighter;
   }
 }
 
@@ -76,23 +84,26 @@ h6 {
   }
 
   strong {
-    color: $white;
+    color: bulma.$white;
   }
 
-  @include until($navbar-breakpoint) {
+  @include mx.until(bulma.$navbar-breakpoint) {
     .navbar-menu {
-      background-color: $primary;
-      border-radius: $radius;
+      background-color: vars.$primary;
+      border-radius: vars.$radius;
     }
   }
 }
 .hero {
   .navbar {
-    background-color: $navbar-background-color;
+    background-color: vars.$navbar-background-color;
   }
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       .navbar {
@@ -103,9 +114,12 @@ h6 {
 }
 
 .notification {
-  @each $name, $pair in $colors {
+  @each $name, $pair in bulma.$colors {
     $color: nth($pair, 1);
-    $color-invert: nth($pair, 2);
+    $color-invert: fn.bulmaFindColorInvert($color);
+    @if length($pair) > 1 {
+      $color-invert: nth($pair, 2);
+    }
 
     &.is-#{$name} {
       a:not(.button) {

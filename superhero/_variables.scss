@@ -33,13 +33,13 @@ $family-sans-serif: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
 $text: $grey-lighter;
 $text-strong: darken($grey-lighter, 10);
-$text-light: $grey-light;
+$text-weak: $grey-light;
 
 $box-background-color: $background;
 
 $card-shadow: none;
 $card-background-color: darken($body-background-color, 1);
-$card-header-box-shadow: none;
+/* bulmaswatch v1: dropped $card-header-box-shadow — Bulma 0.8.1 uses $card-header-shadow (still configurable in v1, passed through automatically) */
 $card-header-background-color: darken($body-background-color, 3);
 $card-footer-background-color: darken($body-background-color, 3);
 
@@ -52,7 +52,7 @@ $button-color: $grey-lighter;
 $button-background-color: $grey;
 $button-border-color: $grey;
 
-$button-hover-border: transparent;
+/* bulmaswatch v1: dropped $button-hover-border — never existed in Bulma 0.8.1 — dead code */
 $button-active-border-color: transparent;
 
 $radius: 0;
@@ -64,9 +64,9 @@ $input-icon-color: $grey;
 $input-icon-active-color: $input-color;
 
 $table-color: $text;
-$table-head-color: $grey-lighter;
+/* bulmaswatch v1: dropped $table-head-color — never existed in Bulma 0.8.1; dead code */
 $table-background-color: $grey-dark;
-$table-cell-border: 1px solid $grey;
+$table-cell-border-color: $grey;
 $table-row-hover-background-color: $grey-darker;
 $table-striped-row-even-background-color: $grey-darker;
 $table-striped-row-even-hover-background-color: lighten($grey-darker, 4);
@@ -84,7 +84,7 @@ $navbar-dropdown-arrow: currentColor;
 
 $dropdown-content-background-color: $background;
 $dropdown-item-color: $text;
-$dropdown-item-hover-color: $text-light;
+$dropdown-item-hover-color: $text-weak;
 
 $tabs-toggle-link-active-background-color: $background;
 $tabs-toggle-link-active-border-color: $border;
