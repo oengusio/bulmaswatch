@@ -56,6 +56,8 @@
   $tabs-boxed-link-active-background-color: vars.$tabs-boxed-link-active-background-color,
   $progress-bar-background-color: vars.$progress-bar-background-color,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $danger: vars.$danger,
 );
 @use "overrides";
 @use "cssvars";

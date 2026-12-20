@@ -23,7 +23,15 @@
   $warning: vars.$warning,
   $border: vars.$border,
   $body-background-color: vars.$body-background-color,
-  $box-background-color: vars.$box-background-color,
+  $background: vars.$background,
+  $success: vars.$success,
+  $danger: vars.$danger,
+  $light: vars.$light,
+  $dark: vars.$dark,
+  $link: vars.$link,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

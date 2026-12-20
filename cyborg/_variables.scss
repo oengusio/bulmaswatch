@@ -86,3 +86,13 @@ $file-cta-background-color: $grey-darker;
 $progress-bar-background-color: $grey-dark;
 
 $panel-heading-background-color: $grey-dark;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $light from $white-ter;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$light: $white-ter;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $dark from $grey-darker;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$dark: $grey-darker;

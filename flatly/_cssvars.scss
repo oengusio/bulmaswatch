@@ -7,4 +7,29 @@
   --bulma-text-strong-l: 23.63%; /* bridge: theme $text-strong: darken($primary, 5) */
   --bulma-text-weak: rgb(27.515444534%, 38.6274509804%, 49.7394574268%); /* bridge: theme $text-weak: lighten($primary, 10) */
   --bulma-text-weak-l: 38.63%; /* bridge: theme $text-weak: lighten($primary, 10) */
+  --bulma-link-invert: #fff; /* bridge: theme $link: $turquoise */
+  --bulma-link-invert-l: 100%; /* bridge: theme $link: $turquoise */
+  --bulma-link-text: #1abc9c; /* bridge: theme $link: $turquoise */
+  --bulma-text-invert: #fff; /* bridge: theme $text: $primary */
+  --bulma-text-invert-l: 100%; /* bridge: theme $text: $primary */
+  --bulma-white-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $white: bulma.$white */
+  --bulma-white-invert-l: 0%; /* bridge: theme $white: bulma.$white */
+  --bulma-black-invert: #fff; /* bridge: theme $black: bulma.$black */
+  --bulma-black-invert-l: 100%; /* bridge: theme $black: bulma.$black */
+  --bulma-light-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $light: $white-ter */
+  --bulma-light-invert-l: 0%; /* bridge: theme $light: $white-ter */
+  --bulma-dark-invert: #fff; /* bridge: theme $dark: bulma.$dark */
+  --bulma-dark-invert-l: 100%; /* bridge: theme $dark: bulma.$dark */
+  --bulma-primary-invert: #fff; /* bridge: theme $primary: #34495e !default */
+  --bulma-primary-invert-l: 100%; /* bridge: theme $primary: #34495e !default */
+  --bulma-info-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $info: bulma.$info */
+  --bulma-info-invert-l: 0%; /* bridge: theme $info: bulma.$info */
+  --bulma-success-invert: #fff; /* bridge: theme $success: $green */
+  --bulma-success-invert-l: 100%; /* bridge: theme $success: $green */
+  --bulma-warning-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $warning: $yellow */
+  --bulma-warning-invert-l: 0%; /* bridge: theme $warning: $yellow */
+  --bulma-danger-invert: #fff; /* bridge: theme $danger: $red */
+  --bulma-danger-invert-l: 100%; /* bridge: theme $danger: $red */
+  --bulma-yellow-invert: #fff; /* bridge: theme $yellow-invert: #fff */
+  --bulma-yellow-invert-l: 100%; /* bridge: theme $yellow-invert: #fff */
 }

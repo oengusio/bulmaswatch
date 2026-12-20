@@ -9,6 +9,32 @@
   --bulma-text-strong-l: 50.1%; /* bridge: theme $text-strong: darken($text, 5) */
   --bulma-text-weak: rgb(62.2022433428%, 67.3841938522%, 67.9938350886%); /* bridge: theme $text-weak: lighten($text, 10) */
   --bulma-text-weak-l: 65.1%; /* bridge: theme $text-weak: lighten($text, 10) */
+  --bulma-background: #073642; /* bridge: theme $background: $grey-dark */
+  --bulma-link-invert: #fff; /* bridge: theme $link: $yellow */
+  --bulma-link-invert-l: 100%; /* bridge: theme $link: $yellow */
+  --bulma-link-text: #b58900; /* bridge: theme $link: $yellow */
+  --bulma-text-invert: #fff; /* bridge: theme $text: $grey */
+  --bulma-text-invert-l: 100%; /* bridge: theme $text: $grey */
+  --bulma-white-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $white: bulma.$white */
+  --bulma-white-invert-l: 0%; /* bridge: theme $white: bulma.$white */
+  --bulma-black-invert: #fff; /* bridge: theme $black: bulma.$black */
+  --bulma-black-invert-l: 100%; /* bridge: theme $black: bulma.$black */
+  --bulma-light-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $light: $grey-lighter */
+  --bulma-light-invert-l: 0%; /* bridge: theme $light: $grey-lighter */
+  --bulma-dark-invert: #fff; /* bridge: theme $dark: darken($grey-darker, 3) */
+  --bulma-dark-invert-l: 100%; /* bridge: theme $dark: darken($grey-darker, 3) */
+  --bulma-primary-invert: #fff; /* bridge: theme $primary: $cyan !default */
+  --bulma-primary-invert-l: 100%; /* bridge: theme $primary: $cyan !default */
+  --bulma-info-invert: #fff; /* bridge: theme $info: $blue */
+  --bulma-info-invert-l: 100%; /* bridge: theme $info: $blue */
+  --bulma-success-invert: #fff; /* bridge: theme $success: $green */
+  --bulma-success-invert-l: 100%; /* bridge: theme $success: $green */
+  --bulma-warning-invert: #fff; /* bridge: theme $warning: $orange */
+  --bulma-warning-invert-l: 100%; /* bridge: theme $warning: $orange */
+  --bulma-danger-invert: #fff; /* bridge: theme $danger: $red */
+  --bulma-danger-invert-l: 100%; /* bridge: theme $danger: $red */
+  --bulma-yellow-invert: #fff; /* bridge: theme $yellow-invert: #fff */
+  --bulma-yellow-invert-l: 100%; /* bridge: theme $yellow-invert: #fff */
 }
 .button {
   --bulma-button-h: 192.2deg; /* was $button-background-color: $background */

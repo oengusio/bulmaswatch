@@ -20,6 +20,10 @@
   $navbar-dropdown-background-color: vars.$navbar-dropdown-background-color,
   $box-shadow: vars.$box-shadow,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $danger: vars.$danger,
+  $text-weak: vars.$text-weak,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

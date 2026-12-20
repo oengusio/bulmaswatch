@@ -41,6 +41,8 @@
   $navbar-dropdown-arrow: vars.$navbar-dropdown-arrow,
   $tabs-boxed-link-active-background-color: vars.$tabs-boxed-link-active-background-color,
   $progress-bar-background-color: vars.$progress-bar-background-color,
+  $light: vars.$light,
+  $dark: vars.$dark,
 );
 @use "overrides";
 @use "cssvars";

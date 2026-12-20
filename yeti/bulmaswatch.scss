@@ -25,6 +25,12 @@
   $navbar-dropdown-arrow: vars.$navbar-dropdown-arrow,
   $box-shadow: vars.$box-shadow,
   $control-height: vars.$control-height,
+  $info: vars.$info,
+  $success: vars.$success,
+  $danger: vars.$danger,
+  $dark: vars.$dark,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
 );
 @use "overrides";
 @use "cssvars";

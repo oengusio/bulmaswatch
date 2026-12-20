@@ -11,6 +11,10 @@
   $navbar-dropdown-boxed-shadow: vars.$navbar-dropdown-boxed-shadow,
   $box-shadow: vars.$box-shadow,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $danger: vars.$danger,
+  $link: vars.$link,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

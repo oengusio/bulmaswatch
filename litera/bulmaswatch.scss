@@ -19,6 +19,12 @@
   $navbar-height: vars.$navbar-height,
   $box-shadow: vars.$box-shadow,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $warning: vars.$warning,
+  $dark: vars.$dark,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

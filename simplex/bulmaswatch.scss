@@ -25,6 +25,13 @@
   $card-header-shadow: vars.$card-header-shadow,
   $card-background-color: vars.$card-background-color,
   $control-height: vars.$control-height,
+  $info: vars.$info,
+  $success: vars.$success,
+  $dark: vars.$dark,
+  $link: vars.$link,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

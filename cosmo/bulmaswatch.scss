@@ -22,6 +22,12 @@
   $button-active-color: vars.$button-active-color,
   $box-shadow: vars.$box-shadow,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $danger: vars.$danger,
+  $dark: vars.$dark,
+  $link: vars.$link,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
 );
 @use "overrides";
 @use "cssvars";

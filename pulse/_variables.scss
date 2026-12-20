@@ -61,3 +61,13 @@ $control-height: 2.572em;
 /* auto-defined by scripts/generate.mjs — $navbar-dropdown-item-hover-background-color was a Bulma 0.8 global
    referenced by this theme's overrides; value = resolved 0.8.1 default ("$background") */
 $navbar-dropdown-item-hover-background-color: rgb(97.7446912375%, 96.0589048898%, 98.4508990318%);
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $success from $green;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$success: $green;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $danger from $red;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$danger: $red;

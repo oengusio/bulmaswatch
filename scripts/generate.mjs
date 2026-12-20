@@ -270,6 +270,28 @@ function normalizeInvertLoops(src) {
 
 // ------------------------------------------------------- value resolution
 
+// Bulma 0.8.1's findColorInvert, verbatim semantics: gamma-2 luminance > 0.55 →
+// rgba(#000, 0.7), else opaque #fff. v1's bulmaFindColorInvert is NOT the same
+// function: it uses gamma 2.4 (which flips mid-greys around #bababab~#c4c4c4 to
+// the other side of the threshold) and returns rgba(#fff, 0.9) for the light
+// side. All *-invert bridges below reproduce the v0.8 function so themes keep
+// their 0.8 appearance (e.g. nuclear's $text #bebebe must get dark text).
+const V08_INVERT_FN = `@function v08FindColorInvert($c) {
+  @if type-of($c) != color {
+    @return #fff;
+  }
+  $r: red($c) / 255;
+  $g: green($c) / 255;
+  $b: blue($c) / 255;
+  @if $r < 0.03928 { $r: $r / 12.92; } @else { $t: ($r + 0.055) / 1.055; $r: $t * $t; }
+  @if $g < 0.03928 { $g: $g / 12.92; } @else { $t: ($g + 0.055) / 1.055; $g: $t * $t; }
+  @if $b < 0.03928 { $b: $b / 12.92; } @else { $t: ($b + 0.055) / 1.055; $b: $t * $t; }
+  $lum: $r * 0.2126 + $g * 0.7152 + $b * 0.0722;
+  @return if($lum > 0.55, rgba(#000, 0.7), #fff);
+}
+`;
+const V08_INVERT = 'v08FindColorInvert';
+
 /** Build a sass snippet that evaluates `expr` against the theme's variables + Bulma v1. */
 function buildSnippet(expr, varsSrcBase, renameLookup, withHsl) {
   const warnSink = [];
@@ -283,8 +305,12 @@ function buildSnippet(expr, varsSrcBase, renameLookup, withHsl) {
   let e = expr.replace(/!default\b/, '').trim();
   e = rewriteCodeOnce(e, ctx, warnSink);
   const varsForSnippet = rewriteCodeOnce(varsSrcBase, ctx, warnSink);
-  const hslLines = withHsl ? `\n  v-h: hue(${e});\n  v-s: saturation(${e});\n  v-l: lightness(${e});` : '';
-  return `@use "${BULMA_ENTRY}" as bulma;\n${varsForSnippet}\n.eval {\n  v-raw: ${e};${hslLines}\n}\n`;
+  // inv = v0.8 findColorInvert color (see V08_INVERT_FN); invL = its lightness
+  // (rgba(#000,.7) → 0%, #fff → 100%).
+  const hslLines = withHsl
+    ? `\n  v-h: hue(${e});\n  v-s: saturation(${e});\n  v-l: lightness(${e});\n  v-inv: ${V08_INVERT}(${e});\n  v-invL: lightness(${V08_INVERT}(${e}));`
+    : '';
+  return `@use "${BULMA_ENTRY}" as bulma;\n${V08_INVERT_FN}\n${varsForSnippet}\n.eval {\n  v-raw: ${e};${hslLines}\n}\n`;
 }
 
 function compileEvalSnippet(snippet, props) {
@@ -310,9 +336,10 @@ function resolveRawOnly(expr, varsSrcBase, renameLookup) {
 
 /** Resolve a theme value to a literal + its hue/saturation/lightness components. */
 function resolveValue(expr, varsSrcBase, renameLookup) {
-  const rawRes = resolveRawOnly(expr, varsSrcBase, renameLookup);
-  if (!rawRes) return null;
-  const hsl = compileEvalSnippet(buildSnippet(expr, varsSrcBase, renameLookup, true), ['h', 's', 'l']) || {};
+  // one compile carries both the raw value and the h/s/l/inv components
+  const rawRes = compileEvalSnippet(buildSnippet(expr, varsSrcBase, renameLookup, true), ['raw']);
+  if (!rawRes || !rawRes.raw) return null;
+  const hsl = compileEvalSnippet(buildSnippet(expr, varsSrcBase, renameLookup, true), ['h', 's', 'l', 'inv', 'invL']) || {};
   // match Bulma's registered formats: hue "<n>deg", saturation/lightness "<n>%",
   // at most 2 decimals (resolved colors can carry long float tails)
   const round = (v, suffix) => {
@@ -321,7 +348,62 @@ function resolveValue(expr, varsSrcBase, renameLookup) {
     if (!m) return v;
     return `${parseFloat(m[1]).toFixed(2).replace(/\.?0+$/, '')}${suffix}`;
   };
-  return { raw: rawRes.raw, h: round(hsl.h, 'deg'), s: round(hsl.s, '%'), l: round(hsl.l, '%') };
+  return { raw: rawRes.raw, h: round(hsl.h, 'deg'), s: round(hsl.s, '%'), l: round(hsl.l, '%'), inv: hsl.inv, invL: round(hsl.invL, '%') };
+}
+
+// ------------------------------------------------- override block scanning
+
+/**
+ * Parse SCSS into blocks, each with its full selector chain (`&` resolved
+ * against ancestors) and its own direct declarations (text up to the first
+ * nested block or closing brace). Comments are stripped first.
+ */
+function parseSelectorBlocks(src) {
+  const clean = src
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+  const blocks = [];
+  const stack = [];
+  let pending = '';
+  for (const ch of clean) {
+    if (ch === '{') {
+      const parent = stack.length ? stack[stack.length - 1].full : '';
+      const raw = pending.trim().replace(/\s+/g, ' ');
+      const full = raw
+        .split(',')
+        .map((s) => s.trim())
+        .map((s) => (s.includes('&') ? s.replace(/&/g, parent) : parent ? `${parent} ${s}` : s))
+        .join(', ');
+      const blk = { full, decls: '' };
+      blocks.push(blk);
+      stack.push(blk);
+      pending = '';
+    } else if (ch === '}') {
+      if (stack.length) stack[stack.length - 1].decls += pending;
+      stack.pop();
+      pending = '';
+    } else if (ch === ';') {
+      if (stack.length) stack[stack.length - 1].decls += `${pending};`;
+      pending = '';
+    } else {
+      pending += ch;
+    }
+  }
+  return blocks;
+}
+
+/**
+ * True when _overrides.scss styles `props` (e.g. background/color) on the
+ * base `selectorFragment` itself. Variant-scoped rules (chains containing
+ * `is-…`, e.g. `.message.is-primary .message-header`) don't count — they
+ * leave the base element to compat rules.
+ */
+function overridesStylesProp(src, selectorFragment, props) {
+  const needle = selectorFragment.startsWith('.') ? selectorFragment : `.${selectorFragment}`;
+  return parseSelectorBlocks(src).some((b) => {
+    if (!b.full.includes(needle) || b.full.includes('is-')) return false;
+    return props.some((p) => new RegExp(`(^|[^\\w-])${p}\\s*:`, 'm').test(b.decls));
+  });
 }
 
 // ------------------------------------------------------------------- main
@@ -349,7 +431,8 @@ for (const theme of themes) {
   const cssvarsPath = join(dir, '_cssvars.scss');
   const compatPath = join(dir, '_compat.scss');
 
-  const varsSrc = existsSync(varsPath) ? readFileSync(varsPath, 'utf8') : '';
+  let varsSrc = existsSync(varsPath) ? readFileSync(varsPath, 'utf8') : '';
+  const varsSrcOriginal = varsSrc; // on-disk baseline for the write-back guard below
   const overridesSrc = existsSync(overridesPath) ? readFileSync(overridesPath, 'utf8') : '';
 
   const report = { passthrough: [], renamed: [], local: [], dead: [], removedEmit: [], unknown: [], breakers: [], unresolvedRefs: [] };
@@ -368,6 +451,30 @@ for (const theme of themes) {
 
   let varDecls = parseDeclarations(varsSrc);
   let definedNames = new Set([...varDecls, ...overrideDecls].map((d) => d.name));
+
+  // 1.6 semanticDerivations: v0.8 derived semantic colors from theme-overridable
+  // base colors ($primary ← $turquoise, $info ← $cyan, $success ← $green,
+  // $warning ← $yellow, $danger ← $red, $light ← $white-ter, $dark ← $grey-darker,
+  // $link ← $blue, $text-strong ← $grey-darker, $text-weak ← $grey). v1 freezes
+  // those derivations to the initial palette, so themes redefining a base color
+  // without the semantic one silently lost it in v1. Restore the chain by
+  // appending the v0.8 derivation to _variables.scss.
+  const semanticAdds = [];
+  for (const [semantic, source] of MAP.semanticDerivations || []) {
+    if (definedNames.has(semantic)) continue;
+    // skip when the theme defines a variable that renames INTO this one
+    // (e.g. $text-light → $text-weak): the renamed declaration wins, appending
+    // a second definition at EOF would override the theme's value
+    if ([...renameLookup].some(([oldName, newName]) => newName === semantic && definedNames.has(oldName))) continue;
+    if (!varDecls.some((d) => d.name === source)) continue; // source must live in _variables.scss
+    varsSrc += `\n\n/* auto-defined by scripts/generate.mjs — v0.8 derived ${semantic} from ${source};\n   v1 freezes that derivation to the initial palette, so restore the chain. */\n${semantic}: ${source};\n`;
+    definedNames.add(semantic);
+    semanticAdds.push(`${semantic}: ${source}`);
+  }
+  if (semanticAdds.length) {
+    varDecls = parseDeclarations(varsSrc);
+    definedNames = new Set([...varDecls, ...overrideDecls].map((d) => d.name));
+  }
 
   // 2. classify (last definition wins for duplicates)
   const classification = new Map(); // name -> {kind, ...}
@@ -513,6 +620,12 @@ for (const theme of themes) {
   // passthrough registration then wins).
   const compatRulesFired = (MAP.compatRules || []).filter((rule) => {
     if (rule.unlessVar && classification.has(rule.unlessVar)) return false;
+    // themes that style the selector themselves in _overrides.scss keep their
+    // own curation (compat rules emit after overrides and would win)
+    if (rule.unlessOverride && overridesSrc.includes(rule.unlessOverride)) return false;
+    // property-level variant: skip only when the theme styles THIS property on
+    // the base selector (e.g. sets background-color on .panel-heading itself)
+    if (rule.unlessOverrideProp && overridesStylesProp(overridesSrc, rule.unlessOverrideProp.selector, rule.unlessOverrideProp.props)) return false;
     return rule.always === true || (rule.when || []).some((v) => classification.has(v));
   });
   const compatCovered = new Set();
@@ -569,19 +682,45 @@ for (const theme of themes) {
   // bridges: re-register v1's composed color variables (which come from
   // light-theme lightness constants) from the theme's own resolved values
   const bridgeItems = [];
+  // SCSS lets a theme redefine a variable (nuclear re-invokes every grey via
+  // inv()); the LAST declaration wins — always resolve from that one.
+  const lastDecl = (list, name) => list.filter((d) => d.name === name).pop();
   for (const bridge of MAP.bridges || []) {
-    let decl = varDecls.find((d) => d.name === bridge.var) || overrideDecls.find((d) => d.name === bridge.var);
+    if (bridge.onlyThemes && !bridge.onlyThemes.includes(theme)) continue;
+    let decl = lastDecl(varDecls, bridge.var) || lastDecl(overrideDecls, bridge.var);
     if (!decl) {
       const renamed = [...classification].find(([n, c]) => c.kind === 'rename' && c.to === bridge.var);
-      if (renamed) decl = varDecls.find((d) => d.name === renamed[0]);
+      if (renamed) decl = lastDecl(varDecls, renamed[0]);
     }
-    if (!decl) continue;
-    const resolved = resolveValue(decl.value, newVarsSrc, renameLookup);
+    let label = `${bridge.var}:`;
+    if (!decl && bridge.fallbackFrom) {
+      // v0.8 derived $text from $grey-dark etc. — when the theme defines no
+      // $text of its own, follow that chain (theme's $grey-dark, else Bulma's)
+      const fb = lastDecl(varDecls, bridge.fallbackFrom) || lastDecl(overrideDecls, bridge.fallbackFrom);
+      if (fb) {
+        decl = { name: bridge.fallbackFrom, value: fb.value };
+        label = `${bridge.var} (via ${bridge.fallbackFrom}: ${fb.value}):`;
+      }
+    }
+    if (!decl) {
+      if (bridge.fallbackToBulma) {
+        // resolve Bulma's own default value for this variable
+        decl = { name: bridge.var, value: `bulma.${bridge.var}` };
+        label = `${bridge.var} (bulma default):`;
+      } else {
+        continue;
+      }
+    }
+    // Resolve by variable NAME, not by the declaration's value text: when a
+    // theme redefines a variable (nuclear's inv() pass), the value text is an
+    // expression over the PREVIOUS value — re-evaluating it against the final
+    // value would double-apply the transform. The name resolves to the final.
+    const resolved = resolveValue(decl.name, newVarsSrc, renameLookup);
     if (!resolved) {
-      report.unresolvedRefs.push(`${bridge.var}: bridge could not resolve "${decl.value}"`);
+      report.unresolvedRefs.push(`${label} bridge could not resolve "${decl.value}"`);
       continue;
     }
-    bridgeItems.push({ bridge, decl, resolved });
+    bridgeItems.push({ bridge, decl, resolved, label });
   }
 
   let cssvarsSrc = null;
@@ -596,7 +735,7 @@ for (const theme of themes) {
       blocks.get(selector).push(line);
     };
     for (const item of emitItems) {
-      const decl = parseDeclarations(newVarsSrc).find((d) => d.name === item.name) || parseDeclarations(overridesSrc).find((d) => d.name === item.name);
+      const decl = parseDeclarations(newVarsSrc).filter((d) => d.name === item.name).pop() || parseDeclarations(overridesSrc).filter((d) => d.name === item.name).pop();
       if (!decl) { report.unresolvedRefs.push(`${item.name}: removed var emitted but no definition found`); continue; }
       if (item.emit.raw) {
         // raw property rules (e.g. v0.8's independent input color/background) —
@@ -629,12 +768,12 @@ for (const theme of themes) {
         report.removedEmit.push(`${item.name} -> ${selector} { ${Object.keys(items).join(', ')} } (from ${resolved.raw})`);
       }
     }
-    for (const { bridge, decl, resolved } of bridgeItems) {
+    for (const { bridge, decl, resolved, label } of bridgeItems) {
       for (const [target, kind] of Object.entries(bridge.cssvars)) {
         const value = kind === 'raw' ? resolved.raw : resolved[kind];
         addLine(':root', `  ${target}: ${value}; /* bridge: theme ${decl.name}: ${decl.value} */`);
       }
-      report.removedEmit.push(`${decl.name} -> :root { ${Object.keys(bridge.cssvars).join(', ')} } (bridge)`);
+      report.removedEmit.push(`${label} ${decl.name} -> :root { ${Object.keys(bridge.cssvars).join(', ')} } (bridge)`);
     }
     const ordered = [...blocks.entries()].sort(([a], [b]) => (a === ':root' ? -1 : b === ':root' ? 1 : 0));
     for (const [selector, blockLines] of ordered) {
@@ -690,7 +829,7 @@ for (const theme of themes) {
 
   // 8. write
   if (!dryRun) {
-    if (newVarsSrc !== varsSrc) writeFileSync(varsPath, newVarsSrc);
+    if (newVarsSrc !== varsSrcOriginal) writeFileSync(varsPath, newVarsSrc);
     if (newOverridesSrc !== overridesSrc) writeFileSync(overridesPath, newOverridesSrc);
     writeFileSync(entryPath, entrySrc);
     if (needsCssvars) writeFileSync(cssvarsPath, cssvarsSrc);
@@ -720,6 +859,7 @@ for (const theme of themes) {
   if (report.renamed.length) console.log('renamed:\n  ' + report.renamed.join('\n  '));
   if (report.dead.length) console.log('dead (dropped):\n  ' + report.dead.join('\n  '));
   if (autoDefined.length) console.log('auto-defined (v0.8 defaults):\n  ' + autoDefined.join('\n  '));
+  if (semanticAdds.length) console.log('semantic derivations restored:\n  ' + semanticAdds.join('\n  '));
   if (report.removedEmit.length) console.log('cssvar emits:\n  ' + report.removedEmit.join('\n  '));
   if (manualItems.length) console.log('MANUAL TODOs:\n  ' + manualItems.map((m) => `${m.name}: ${m.note}`).join('\n  '));
   if (report.unresolvedRefs.length) console.log('UNRESOLVED (fix by hand):\n  ' + [...new Set(report.unresolvedRefs)].join('\n  '));

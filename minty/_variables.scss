@@ -45,3 +45,33 @@ $bulmaswatch-import-font: true !default;
 $box-shadow: 0 0 0 1px $grey-lighter;
 
 $control-height: 2.534em;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $primary from $turquoise;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$primary: $turquoise;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $info from $cyan;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$info: $cyan;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $success from $green;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$success: $green;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $warning from $yellow;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$warning: $yellow;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $link from $blue;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$link: $blue;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $text-weak from $grey;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$text-weak: $grey;

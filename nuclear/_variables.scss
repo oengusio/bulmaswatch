@@ -46,10 +46,54 @@ $border: $primary;
 
 $body-background-color: $white;
 
+/* bulmaswatch v1: in v0.8 $background (default chain through the inverted
+   $white-ter) drove modal-card heads, notifications and code/pre backgrounds.
+   v1 registers --bulma-background from scheme constants instead, so pin it —
+   the generator bridges it to the theme value. */
+$background: $white-ter;
+
 $font-heading: "Varela Round", BlinkMacSystemFont, -apple-system, "Segoe UI",
   "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
   "Helvetica Neue", "Helvetica", "Arial", sans-serif;
 
 $bulmaswatch-import-font: true !default;
 
-$box-background-color: $white-bis;
+/* v0.8 defined $box-background: $white-bis here, but Bulma 0.8.1's box.sass
+   consumed $box-background-color (= $scheme-main) — the old variable was dead
+   code (0.8 boxes rendered #080808, the inverted $white). Removed to stay
+   faithful; the box now follows --bulma-scheme-main like in v0.8. */
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $success from $green;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$success: $green;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $danger from $red;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$danger: $red;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $light from $white-ter;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$light: $white-ter;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $dark from $grey-darker;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$dark: $grey-darker;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $link from $blue;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$link: $blue;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $text-weak from $grey;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$text-weak: $grey;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $text-strong from $grey-darker;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$text-strong: $grey-darker;

@@ -9,6 +9,30 @@
   --bulma-text-strong-l: 95%; /* bridge: theme $text-strong: darken($text, 5) */
   --bulma-text-weak: white; /* bridge: theme $text-weak: lighten($text, 10) */
   --bulma-text-weak-l: 100%; /* bridge: theme $text-weak: lighten($text, 10) */
+  --bulma-background: hsl(0, 0%, 21%); /* bridge: theme $background: $grey-darker */
+  --bulma-link-invert: #fff; /* bridge: theme $link: #3273e2 */
+  --bulma-link-invert-l: 100%; /* bridge: theme $link: #3273e2 */
+  --bulma-link-text: #3273e2; /* bridge: theme $link: #3273e2 */
+  --bulma-text-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $text: $white */
+  --bulma-text-invert-l: 0%; /* bridge: theme $text: $white */
+  --bulma-white-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $white: #fff */
+  --bulma-white-invert-l: 0%; /* bridge: theme $white: #fff */
+  --bulma-black-invert: #fff; /* bridge: theme $black: bulma.$black */
+  --bulma-black-invert-l: 100%; /* bridge: theme $black: bulma.$black */
+  --bulma-light-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $light: $white-ter */
+  --bulma-light-invert-l: 0%; /* bridge: theme $light: $white-ter */
+  --bulma-dark-invert: #fff; /* bridge: theme $dark: $grey-darker */
+  --bulma-dark-invert-l: 100%; /* bridge: theme $dark: $grey-darker */
+  --bulma-primary-invert: #fff; /* bridge: theme $primary: #2a9fd6 !default */
+  --bulma-primary-invert-l: 100%; /* bridge: theme $primary: #2a9fd6 !default */
+  --bulma-info-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $info: bulma.$info */
+  --bulma-info-invert-l: 0%; /* bridge: theme $info: bulma.$info */
+  --bulma-success-invert: #fff; /* bridge: theme $success: bulma.$success */
+  --bulma-success-invert-l: 100%; /* bridge: theme $success: bulma.$success */
+  --bulma-warning-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $warning: bulma.$warning */
+  --bulma-warning-invert-l: 0%; /* bridge: theme $warning: bulma.$warning */
+  --bulma-danger-invert: #fff; /* bridge: theme $danger: bulma.$danger */
+  --bulma-danger-invert-l: 100%; /* bridge: theme $danger: bulma.$danger */
 }
 .button {
   --bulma-button-h: 0deg; /* was $button-background-color: #111 */

@@ -19,6 +19,11 @@
   $subtitle-strong-color: vars.$subtitle-strong-color,
   $box-shadow: vars.$box-shadow,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $danger: vars.$danger,
+  $link: vars.$link,
+  $text-weak: vars.$text-weak,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

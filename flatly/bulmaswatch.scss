@@ -39,6 +39,10 @@
   $navbar-dropdown-arrow: vars.$navbar-dropdown-arrow,
   $navbar-dropdown-background-color: vars.$navbar-dropdown-background-color,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $warning: vars.$warning,
+  $danger: vars.$danger,
+  $light: vars.$light,
 );
 @use "overrides";
 @use "cssvars";

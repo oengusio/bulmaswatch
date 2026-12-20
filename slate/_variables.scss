@@ -112,3 +112,13 @@ $control-height: 2.5em;
 /* auto-defined by scripts/generate.mjs — $primary-invert was a Bulma 0.8 global
    referenced by this theme's overrides; value = resolved 0.8.1 default ("bulma.bulmaFindColorInvert($primary)") */
 $primary-invert: #fff;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $success from $green;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$success: $green;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $danger from $red;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$danger: $red;

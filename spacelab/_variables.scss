@@ -25,3 +25,28 @@ $navbar-item-active-color: $primary;
 $navbar-item-hover-background-color: transparent;
 
 $bulmaswatch-import-font: true !default;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $success from $green;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$success: $green;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $danger from $red;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$danger: $red;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $dark from $grey-darker;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$dark: $grey-darker;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $text-weak from $grey;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$text-weak: $grey;
+
+
+/* auto-defined by scripts/generate.mjs — v0.8 derived $text-strong from $grey-darker;
+   v1 freezes that derivation to the initial palette, so restore the chain. */
+$text-strong: $grey-darker;

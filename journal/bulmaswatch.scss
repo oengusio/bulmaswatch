@@ -17,6 +17,13 @@
   $danger: vars.$danger,
   $radius: vars.$radius,
   $control-height: vars.$control-height,
+  $success: vars.$success,
+  $warning: vars.$warning,
+  $dark: vars.$dark,
+  $link: vars.$link,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

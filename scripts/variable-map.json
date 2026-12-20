@@ -7,7 +7,6 @@
       "value": "color"
     },
     "$input-disabled-border": "$input-disabled-border-color",
-    "$box-background": "$box-background-color",
     "$border-width": "$control-border-width",
     "$pagination-disabled": "$pagination-disabled-color"
   },
@@ -642,11 +641,16 @@
     {
       "id": "dropdown-item-base",
       "always": true,
-      "note": "v0.8 dropdown items had no background (v1 paints them with scheme-main-l \u2192 white tiles in dark themes)",
+      "note": "v0.8 dropdown items had no background (v1 paints them with scheme-main-l \u2192 white tiles in dark themes). Text: v0.8 $dropdown-item-color (default $text); v1 composes text-strong.",
       "selector": "a.dropdown-item, .dropdown-item, button.dropdown-item",
       "declarations": [
         {
           "literal": "background-color: transparent;"
+        },
+        {
+          "var": "$dropdown-item-color",
+          "prop": "color",
+          "fallback": "var(--bulma-text)"
         }
       ]
     },
@@ -720,16 +724,16 @@
     {
       "id": "navbar-dropdown-item-base",
       "always": true,
-      "note": "v0.8: navbar-dropdown items were transparent over the dropdown background with $navbar-item-color text; v1 paints them with scheme-main-l (white tiles in dark themes). Double :not() form: :not(a,b) counts once, which lost to v1's (0,4,1) .navbar.is-transparent .navbar-dropdown a.navbar-item rule on desktop.",
+      "note": "v0.8: navbar-dropdown items were transparent over the dropdown background with $navbar-item-color text; v1 paints them with scheme-main-l (white tiles in dark themes). Double :not() form: :not(a,b) counts once, which lost to v1's (0,4,1) .navbar.is-transparent .navbar-dropdown a.navbar-item rule on desktop.. Text source = $text (v0.8: dropdown items don't inherit $navbar-item-color).",
       "selector": ".navbar-dropdown .navbar-item:not(.is-active):not(.is-selected), .navbar-dropdown a.navbar-item:not(.is-active):not(.is-selected)",
       "declarations": [
         {
           "literal": "background-color: transparent;"
         },
         {
-          "var": "$navbar-item-color",
+          "var": "$text",
           "prop": "color",
-          "fallback": "var(--bulma-navbar-item-color)"
+          "fallback": "var(--bulma-text)"
         }
       ]
     },
@@ -1036,6 +1040,265 @@
           "literal": "border-color: var(--bulma-danger);"
         }
       ]
+    },
+    {
+      "id": "notification-color-inherit",
+      "always": true,
+      "note": "v0.8: .notification inherits the body text color; v1 sets a composed color that clashes in dark themes.",
+      "selector": ".notification",
+      "declarations": [
+        {
+          "literal": "color: inherit;"
+        }
+      ]
+    },
+    {
+      "id": "panel-heading-bg",
+      "always": true,
+      "unlessVar": "$panel-heading-background-color",
+      "note": "v0.8: .panel-heading bg = $panel-heading-background-color, default $border-light (~#ededed); v1 composes a dark scheme-based bg. Themes defining their own keep it (passthrough). Skipped only when the theme styles .panel-heading background itself.",
+      "selector": ".panel-heading",
+      "declarations": [
+        {
+          "literal": "background-color: hsl(221, 14%, 93%);"
+        }
+      ],
+      "unlessOverrideProp": {
+        "selector": ".panel-heading",
+        "props": [
+          "background",
+          "background-color"
+        ]
+      }
+    },
+    {
+      "id": "panel-heading-color",
+      "always": true,
+      "note": "v0.8: .panel-heading color = $text-strong; v1 composes text-invert (dark-on-dark in themes with custom text). Skipped only when the theme styles .panel-heading color itself.",
+      "selector": ".panel-heading",
+      "declarations": [
+        {
+          "var": "$text-strong",
+          "prop": "color",
+          "fallback": "var(--bulma-text-strong)"
+        }
+      ],
+      "unlessOverrideProp": {
+        "selector": ".panel-heading",
+        "props": [
+          "color"
+        ]
+      }
+    },
+    {
+      "id": "message-header-bg",
+      "always": true,
+      "note": "v0.8: .message-header { background-color: $text } (v1 uses scheme composition). Skipped only when the theme styles .message-header background itself.",
+      "selector": ".message-header",
+      "declarations": [
+        {
+          "var": "$text",
+          "prop": "background-color",
+          "fallback": "var(--bulma-text)"
+        }
+      ],
+      "unlessOverrideProp": {
+        "selector": ".message-header",
+        "props": [
+          "background",
+          "background-color"
+        ]
+      }
+    },
+    {
+      "id": "message-header-color",
+      "always": true,
+      "note": "v0.8: .message-header { color: $text-invert } (v1 composes differently). Skipped only when the theme styles .message-header color itself.",
+      "selector": ".message-header",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-text-invert);"
+        }
+      ],
+      "unlessOverrideProp": {
+        "selector": ".message-header",
+        "props": [
+          "color"
+        ]
+      }
+    },
+    {
+      "id": "input-base-border-color",
+      "always": true,
+      "unlessVar": "$input-border-color",
+      "note": "v0.8: input borders = $border; v1 composes from border-l constant (wrong hue for themes with colored borders, e.g. nuclear's neon).",
+      "selector": ".input, .textarea, .select select",
+      "declarations": [
+        {
+          "var": "$border",
+          "prop": "border-color",
+          "fallback": "var(--bulma-border)"
+        }
+      ]
+    },
+    {
+      "id": "input-base-color-inherit",
+      "always": true,
+      "unlessVar": "$input-color",
+      "note": "v0.8: $input-color defaults to inherit (body text); v1 composes from text-strong-l \u2014 unreadable for dark themes that don't define $input-color (e.g. nuclear).",
+      "selector": ".input, .textarea, .select select",
+      "declarations": [
+        {
+          "literal": "color: inherit;"
+        }
+      ]
+    },
+    {
+      "id": "help-color-white",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-white",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-white);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-black",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-black",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-black);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-light",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-light",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-light);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-dark",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-dark",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-dark);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-text",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-text",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-text);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-link",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-link",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-link);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-primary",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-primary",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-primary);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-info",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-info",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-info);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-success",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-success",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-success);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-warning",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-warning",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-warning);"
+        }
+      ]
+    },
+    {
+      "id": "help-color-danger",
+      "always": true,
+      "note": "v0.8: .help.is-X { color: $color } directly; v1 uses a darkened -text composition.",
+      "selector": ".help.is-danger",
+      "declarations": [
+        {
+          "literal": "color: var(--bulma-danger);"
+        }
+      ]
+    },
+    {
+      "id": "notification-bg",
+      "always": true,
+      "note": "v0.8: .notification background = $notification-background-color ($background) with no color variants; v1 tints variants per color. Pin base + all variants back to the theme's --bulma-background (bridged from $background).",
+      "selector": ".notification, .notification.is-white, .notification.is-black, .notification.is-light, .notification.is-dark, .notification.is-text, .notification.is-primary, .notification.is-link, .notification.is-info, .notification.is-success, .notification.is-warning, .notification.is-danger",
+      "declarations": [
+        {
+          "var": "$background",
+          "prop": "background-color",
+          "fallback": "var(--bulma-background)"
+        }
+      ]
+    },
+    {
+      "id": "input-variant-color",
+      "always": true,
+      "note": "v0.8: .input.is-X kept $input-color text (variants only changed border); v1 sets color: text-strong on variants \u2014 unreadable combos in dark themes. Same specificity as v1's rule, emitted later.",
+      "selector": ".input.is-white, .textarea.is-white, .input.is-black, .textarea.is-black, .input.is-light, .textarea.is-light, .input.is-dark, .textarea.is-dark, .input.is-text, .textarea.is-text, .input.is-link, .textarea.is-link, .input.is-primary, .textarea.is-primary, .input.is-info, .textarea.is-info, .input.is-success, .textarea.is-success, .input.is-warning, .textarea.is-warning, .input.is-danger, .textarea.is-danger",
+      "declarations": [
+        {
+          "var": "$input-color",
+          "prop": "color",
+          "fallback": "inherit"
+        }
+      ]
     }
   ],
   "autoDefine": {
@@ -1090,7 +1353,267 @@
         "--bulma-text-weak-l": "l"
       },
       "note": "Same class of bug for $text-light/$text-weak (v1 constant text-weak-l: 48% vs theme value)."
+    },
+    {
+      "var": "$background",
+      "cssvars": {
+        "--bulma-background": "raw"
+      },
+      "note": "v1 registers --bulma-background from scheme composition (setup.scss), ignoring the theme's $background \u2014 but v0.8's modal heads, notifications, message bodies, code/pre backgrounds all follow $background. Re-register from the theme's value."
+    },
+    {
+      "var": "$link",
+      "cssvars": {
+        "--bulma-link-invert": "inv",
+        "--bulma-link-invert-l": "invL"
+      },
+      "note": "v1 registers --bulma-link-invert-l through a broken step reference for mid-luminance links (e.g. var(--bulma-link-00-l) = 0% black), turning menu-active/pagination-selected text black. Recompute via bulmaFindColorInvert (matches v0.8 findColorInvert outputs). Only fires when the theme defines $link."
+    },
+    {
+      "var": "$link",
+      "cssvars": {
+        "--bulma-link-text": "raw"
+      },
+      "note": "v0.8: content/tab links render $link directly; v1's --bulma-link-text is a darkened composition. Re-register from the theme's link (Bulma default when the theme has none)."
+    },
+    {
+      "var": "$text",
+      "cssvars": {
+        "--bulma-text-invert": "inv",
+        "--bulma-text-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "message headers etc. consume --bulma-text-invert; recompute invert lightness from the theme's text color (v0.8 $text-invert semantics), Bulma default when the theme defines no $text. fallbackFrom $grey-dark: v0.8 derived $text from $grey-dark (themes like nuclear invert their greys, so the effective text color follows the theme's own $grey-dark).",
+      "fallbackFrom": "$grey-dark"
+    },
+    {
+      "var": "$white",
+      "cssvars": {
+        "--bulma-white-invert": "inv",
+        "--bulma-white-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-white-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$black",
+      "cssvars": {
+        "--bulma-black-invert": "inv",
+        "--bulma-black-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-black-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$light",
+      "cssvars": {
+        "--bulma-light-invert": "inv",
+        "--bulma-light-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-light-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$dark",
+      "cssvars": {
+        "--bulma-dark-invert": "inv",
+        "--bulma-dark-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-dark-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$primary",
+      "cssvars": {
+        "--bulma-primary-invert": "inv",
+        "--bulma-primary-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-primary-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$info",
+      "cssvars": {
+        "--bulma-info-invert": "inv",
+        "--bulma-info-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-info-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$success",
+      "cssvars": {
+        "--bulma-success-invert": "inv",
+        "--bulma-success-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-success-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$warning",
+      "cssvars": {
+        "--bulma-warning-invert": "inv",
+        "--bulma-warning-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-warning-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$danger",
+      "cssvars": {
+        "--bulma-danger-invert": "inv",
+        "--bulma-danger-invert-l": "invL"
+      },
+      "fallbackToBulma": true,
+      "note": "v1's --bulma-danger-invert-l comes from a broken step reference; recompute via bulmaFindColorInvert (v0.8 $color-invert semantics)."
+    },
+    {
+      "var": "$link-invert",
+      "cssvars": {
+        "--bulma-link-invert": "raw",
+        "--bulma-link-invert-l": "l"
+      },
+      "note": "Theme-local $link-invert (v0.8 default: findColorInvert of the color). slate defines $link-invert: $grey; v0.8 menu-active/pagination text used the theme's own invert. Bridges emit last, so these override the generic composition bridges."
+    },
+    {
+      "var": "$info-invert",
+      "cssvars": {
+        "--bulma-info-invert": "raw",
+        "--bulma-info-invert-l": "l"
+      },
+      "note": "Theme-local $info-invert (v0.8 default: findColorInvert of the color). cerulean/lumen define a local $info-invert; v0.8 info components consumed it. Bridges emit last, so these override the generic composition bridges."
+    },
+    {
+      "var": "$warning-invert",
+      "cssvars": {
+        "--bulma-warning-invert": "raw",
+        "--bulma-warning-invert-l": "l"
+      },
+      "note": "Theme-local $warning-invert (v0.8 default: findColorInvert of the color). 13 themes define $warning-invert: #fff (v0.8 warning buttons/notifications used white text). Bridges emit last, so these override the generic composition bridges."
+    },
+    {
+      "var": "$yellow-invert",
+      "cssvars": {
+        "--bulma-yellow-invert": "raw",
+        "--bulma-yellow-invert-l": "l"
+      },
+      "note": "Theme-local $yellow-invert (v0.8 default: findColorInvert of the color). themes define $yellow-invert: #fff; v0.8 consumed it via the $colors map. Bridges emit last, so these override the generic composition bridges."
+    },
+    {
+      "var": "$orange-invert",
+      "cssvars": {
+        "--bulma-orange-invert": "raw",
+        "--bulma-orange-invert-l": "l"
+      },
+      "note": "Theme-local $orange-invert (v0.8 default: findColorInvert of the color). themes define $orange-invert: #fff; v0.8 consumed it via the $colors map. Bridges emit last, so these override the generic composition bridges."
+    },
+    {
+      "var": "$white",
+      "cssvars": {
+        "--bulma-scheme-main": "raw",
+        "--bulma-scheme-main-l": "l",
+        "--bulma-scheme-h": "h",
+        "--bulma-scheme-s": "s"
+      },
+      "onlyThemes": [
+        "nuclear"
+      ],
+      "note": "nuclear re-inverts its base palette via inv(); v1's scheme constants ignore that. v0.8: $scheme-main = $white (nuclear inverts it to #080808). v1 composes scheme-main from light-theme constants (white). Re-register navbar/card/table/input/select/dropdown surfaces."
+    },
+    {
+      "var": "$white-bis",
+      "cssvars": {
+        "--bulma-scheme-main-bis-l": "l"
+      },
+      "onlyThemes": [
+        "nuclear"
+      ],
+      "note": "nuclear re-inverts its base palette via inv(); v1's scheme constants ignore that. v0.8: $scheme-main-bis = $white-bis (inverted) \u2014 file-cta/hero-foot surfaces."
+    },
+    {
+      "var": "$white-ter",
+      "cssvars": {
+        "--bulma-scheme-main-ter-l": "l"
+      },
+      "onlyThemes": [
+        "nuclear"
+      ],
+      "note": "nuclear re-inverts its base palette via inv(); v1's scheme constants ignore that. v0.8: $scheme-main-ter = $white-ter (inverted) \u2014 file-cta background in v0.8."
+    },
+    {
+      "var": "$black",
+      "cssvars": {
+        "--bulma-scheme-invert": "raw",
+        "--bulma-scheme-invert-l": "l"
+      },
+      "onlyThemes": [
+        "nuclear"
+      ],
+      "note": "nuclear re-inverts its base palette via inv(); v1's scheme constants ignore that. v0.8: $scheme-invert = $black (inverted to near-white). Consumed by border/shadow compositions."
+    },
+    {
+      "var": "$black-bis",
+      "cssvars": {
+        "--bulma-scheme-invert-bis-l": "l"
+      },
+      "onlyThemes": [
+        "nuclear"
+      ],
+      "note": "nuclear re-inverts its base palette via inv(); v1's scheme constants ignore that. v0.8: $scheme-invert-bis = $black-bis (inverted)."
+    },
+    {
+      "var": "$black-ter",
+      "cssvars": {
+        "--bulma-scheme-invert-ter-l": "l"
+      },
+      "onlyThemes": [
+        "nuclear"
+      ],
+      "note": "nuclear re-inverts its base palette via inv(); v1's scheme constants ignore that. v0.8: $scheme-invert-ter = $black-ter (inverted)."
     }
   ],
-  "_bridges_notes": "Bridges re-register v1's composed color variables from the theme's own values. Applied when the theme defines the variable (under its old v0.8 name via rename, or its new name). Emitted into _cssvars.scss :root."
+  "_bridges_notes": "Bridges re-register v1's composed color variables from the theme's own values. Applied when the theme defines the variable (under its old v0.8 name via rename, or its new name). Emitted into _cssvars.scss :root.",
+  "semanticDerivations": [
+    [
+      "$primary",
+      "$turquoise"
+    ],
+    [
+      "$info",
+      "$cyan"
+    ],
+    [
+      "$success",
+      "$green"
+    ],
+    [
+      "$warning",
+      "$yellow"
+    ],
+    [
+      "$danger",
+      "$red"
+    ],
+    [
+      "$light",
+      "$white-ter"
+    ],
+    [
+      "$dark",
+      "$grey-darker"
+    ],
+    [
+      "$link",
+      "$blue"
+    ],
+    [
+      "$text-weak",
+      "$grey"
+    ],
+    [
+      "$text-strong",
+      "$grey-darker"
+    ]
+  ],
+  "_semanticDerivations_notes": "v0.8 derived these semantics from theme-overridable base colors (derived-variables.sass); v1 freezes the derivations to iv.$* (initial palette). When a theme redefines a base color in _variables.scss without also defining the semantic, the generator appends the v0.8 derivation (e.g. '$link: $blue;')."
 }

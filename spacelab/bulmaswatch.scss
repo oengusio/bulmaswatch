@@ -15,6 +15,12 @@
   $link: vars.$link,
   $family-sans-serif: vars.$family-sans-serif,
   $subtitle-color: vars.$subtitle-color,
+  $success: vars.$success,
+  $danger: vars.$danger,
+  $dark: vars.$dark,
+  $text-weak: vars.$text-weak,
+  $text-strong: vars.$text-strong,
 );
 @use "overrides";
+@use "cssvars";
 @use "compat";

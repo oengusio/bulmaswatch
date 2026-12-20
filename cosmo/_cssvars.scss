@@ -3,4 +3,35 @@
 
 :root {
   --bulma-link-active: rgb(7.3802635808%, 30.8389585342%, 56.9334619094%); /* was $link-active: $primary-dark */
+  --bulma-text-strong: #333; /* bridge: theme $text-strong: $grey-darker */
+  --bulma-text-strong-l: 20%; /* bridge: theme $text-strong: $grey-darker */
+  --bulma-text-weak: #dbdbdb; /* bridge: theme $text-weak: $grey */
+  --bulma-text-weak-l: 85.88%; /* bridge: theme $text-weak: $grey */
+  --bulma-link-invert: #fff; /* bridge: theme $link: $blue */
+  --bulma-link-invert-l: 100%; /* bridge: theme $link: $blue */
+  --bulma-link-text: #1faeff; /* bridge: theme $link: $blue */
+  --bulma-text-invert: #fff; /* bridge: theme $text: bulma.$text */
+  --bulma-text-invert-l: 100%; /* bridge: theme $text: bulma.$text */
+  --bulma-white-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $white: bulma.$white */
+  --bulma-white-invert-l: 0%; /* bridge: theme $white: bulma.$white */
+  --bulma-black-invert: #fff; /* bridge: theme $black: bulma.$black */
+  --bulma-black-invert-l: 100%; /* bridge: theme $black: bulma.$black */
+  --bulma-light-invert: rgba(0, 0, 0, 0.7); /* bridge: theme $light: bulma.$light */
+  --bulma-light-invert-l: 0%; /* bridge: theme $light: bulma.$light */
+  --bulma-dark-invert: #fff; /* bridge: theme $dark: $grey-darker */
+  --bulma-dark-invert-l: 100%; /* bridge: theme $dark: $grey-darker */
+  --bulma-primary-invert: #fff; /* bridge: theme $primary: #2780e3 !default */
+  --bulma-primary-invert-l: 100%; /* bridge: theme $primary: #2780e3 !default */
+  --bulma-info-invert: #fff; /* bridge: theme $info: $purple */
+  --bulma-info-invert-l: 100%; /* bridge: theme $info: $purple */
+  --bulma-success-invert: #fff; /* bridge: theme $success: $green */
+  --bulma-success-invert-l: 100%; /* bridge: theme $success: $green */
+  --bulma-warning-invert: #fff; /* bridge: theme $warning: $orange */
+  --bulma-warning-invert-l: 100%; /* bridge: theme $warning: $orange */
+  --bulma-danger-invert: #fff; /* bridge: theme $danger: $red */
+  --bulma-danger-invert-l: 100%; /* bridge: theme $danger: $red */
+  --bulma-warning-invert: #fff; /* bridge: theme $warning-invert: $orange-invert */
+  --bulma-warning-invert-l: 100%; /* bridge: theme $warning-invert: $orange-invert */
+  --bulma-orange-invert: #fff; /* bridge: theme $orange-invert: #fff */
+  --bulma-orange-invert-l: 100%; /* bridge: theme $orange-invert: #fff */
 }

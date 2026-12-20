@@ -142,6 +142,7 @@ strong {
 // dropdown-item-base (Bulma 0.8 behavior)
 a.dropdown-item, .dropdown-item, button.dropdown-item {
   background-color: transparent;
+  color: vars.$dropdown-item-color;
 }
 
 // dropdown-item-hover-bg (Bulma 0.8 behavior)
@@ -168,7 +169,7 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
 // navbar-dropdown-item-base (Bulma 0.8 behavior)
 .navbar-dropdown .navbar-item:not(.is-active):not(.is-selected), .navbar-dropdown a.navbar-item:not(.is-active):not(.is-selected) {
   background-color: transparent;
-  color: vars.$navbar-item-color;
+  color: vars.$text;
 }
 
 // navbar-variant-dropdown-bg (Bulma 0.8 behavior)
@@ -304,4 +305,94 @@ a.dropdown-item:hover, .dropdown-item:hover, button.dropdown-item:hover, a.dropd
 // input-variant-border-color-danger (Bulma 0.8 behavior)
 .input.is-danger:not(:focus), .textarea.is-danger:not(:focus) {
   border-color: var(--bulma-danger);
+}
+
+// notification-color-inherit (Bulma 0.8 behavior)
+.notification {
+  color: inherit;
+}
+
+// panel-heading-color (Bulma 0.8 behavior)
+.panel-heading {
+  color: vars.$text-strong;
+}
+
+// message-header-bg (Bulma 0.8 behavior)
+.message-header {
+  background-color: vars.$text;
+}
+
+// message-header-color (Bulma 0.8 behavior)
+.message-header {
+  color: var(--bulma-text-invert);
+}
+
+// input-base-border-color (Bulma 0.8 behavior)
+.input, .textarea, .select select {
+  border-color: vars.$border;
+}
+
+// help-color-white (Bulma 0.8 behavior)
+.help.is-white {
+  color: var(--bulma-white);
+}
+
+// help-color-black (Bulma 0.8 behavior)
+.help.is-black {
+  color: var(--bulma-black);
+}
+
+// help-color-light (Bulma 0.8 behavior)
+.help.is-light {
+  color: var(--bulma-light);
+}
+
+// help-color-dark (Bulma 0.8 behavior)
+.help.is-dark {
+  color: var(--bulma-dark);
+}
+
+// help-color-text (Bulma 0.8 behavior)
+.help.is-text {
+  color: var(--bulma-text);
+}
+
+// help-color-link (Bulma 0.8 behavior)
+.help.is-link {
+  color: var(--bulma-link);
+}
+
+// help-color-primary (Bulma 0.8 behavior)
+.help.is-primary {
+  color: var(--bulma-primary);
+}
+
+// help-color-info (Bulma 0.8 behavior)
+.help.is-info {
+  color: var(--bulma-info);
+}
+
+// help-color-success (Bulma 0.8 behavior)
+.help.is-success {
+  color: var(--bulma-success);
+}
+
+// help-color-warning (Bulma 0.8 behavior)
+.help.is-warning {
+  color: var(--bulma-warning);
+}
+
+// help-color-danger (Bulma 0.8 behavior)
+.help.is-danger {
+  color: var(--bulma-danger);
+}
+
+// notification-bg (Bulma 0.8 behavior)
+.notification, .notification.is-white, .notification.is-black, .notification.is-light, .notification.is-dark, .notification.is-text, .notification.is-primary, .notification.is-link, .notification.is-info, .notification.is-success, .notification.is-warning, .notification.is-danger {
+  background-color: vars.$background;
+}
+
+// input-variant-color (Bulma 0.8 behavior)
+.input.is-white, .textarea.is-white, .input.is-black, .textarea.is-black, .input.is-light, .textarea.is-light, .input.is-dark, .textarea.is-dark, .input.is-text, .textarea.is-text, .input.is-link, .textarea.is-link, .input.is-primary, .textarea.is-primary, .input.is-info, .textarea.is-info, .input.is-success, .textarea.is-success, .input.is-warning, .textarea.is-warning, .input.is-danger, .textarea.is-danger {
+  color: vars.$input-color;
 }

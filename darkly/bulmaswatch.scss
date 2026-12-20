@@ -61,6 +61,11 @@
   $dropdown-content-background-color: vars.$dropdown-content-background-color,
   $progress-value-background-color: vars.$progress-value-background-color,
   $progress-bar-background-color: vars.$progress-bar-background-color,
+  $success: vars.$success,
+  $warning: vars.$warning,
+  $danger: vars.$danger,
+  $light: vars.$light,
+  $dark: vars.$dark,
 );
 @use "overrides";
 @use "cssvars";
