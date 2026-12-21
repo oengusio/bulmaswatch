@@ -3,6 +3,10 @@ Bulmaswatch
 
 Themes for [Bulma](https://bulma.io), inspired by [Bootswatch](https://bootswatch.com/).
 
+> [!WARNING]
+> This update to bulma v1 has been made fully with Qwen 4. I've not quality checked everything but there's def a lot of fixing to do.
+> Use this at your own discretion, I will not provide support. Just wanted to see if an LLM could do something like this. (it can, ish)
+
 Get started
 -----
 Read the instructions [here](https://jenil.github.io/bulmaswatch/help/).
